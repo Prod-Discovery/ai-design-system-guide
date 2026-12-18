@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Design System | Get started</title>
+<meta name="description" content="What the AI Design System plugin does, what you need, how to install it in Claude Code or claude.ai, and how to run your first readiness check.">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  // Dark is the default. A choice made with the toggle is remembered in this browser.
+  (function(){ try{ var t=localStorage.getItem('ai-design-system-guide:theme'); if(t==='light'||t==='dark'){ document.documentElement.setAttribute('data-theme',t); } }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Two themes from one set of tokens.
+   Both follow the Visma guide-page style:
+   near-white / near-black grounds, Visma Purple accent, orange-to-purple gradient detail. */
+:root,[data-theme="light"]{
+  --page:#FEFEFE; --page-grad:#FEFEFE;
+  --sect-alt:#F3F5F6; --surface:#FEFEFE; --surface-2:#F3F5F6; --surface-3:#FEFEFE;
+  --text:#131313; --text-2:#3A3E42; --muted:#5C6469;
+  --line:#DCE1E3; --line-strong:#9AA1A5;
+  --accent:#7F56FA; --accent-hover:#5B33D6; --accent-ink:#5B33D6; --accent-tint:#E6DEFE; --on-accent:#FEFEFE;
+  --burg:#4C0C32; --burg-tint:#F4E7EE; --chip:#E7EBEC;
+  --warn-bg:#FFF4E8; --warn-line:#F3CFA4;
+  --code-bg:#131313; --code-text:#FEFEFE; --code-muted:#9AA1A5;
+  --door-bg:#131313; --door-text:#EDEDED; --door-2:#D9DEE0; --door-line:#3A3E42; --door-field:#2A2D30; --door-tri:#B9A6FF;
+  --lead-bg:#7F56FA; --lead-text:#FEFEFE; --lead-ic:rgba(254,254,254,.18);
+  --header-bg:rgba(254,254,254,.95); --rail:#F3F5F6;
+  --amplify:linear-gradient(90deg,#FFAB66 0%,#7F56FA 100%);
+  --shadow:0 14px 36px -24px rgba(19,19,19,.4);
+  --footer-bg:#131313; --footer-link:#B9A3FF;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --page:#131313; --page-grad:#131313;
+  --sect-alt:#1C1C1E; --surface:#1C1C1E; --surface-2:#232326; --surface-3:#1C1C1E;
+  --text:#EDEDED; --text-2:#C6CBCE; --muted:#A7B0B4;
+  --line:#36393C; --line-strong:#5A5F63;
+  --accent:#8F6BFF; --accent-hover:#A389FF; --accent-ink:#B9A3FF; --accent-tint:#3A2F63; --on-accent:#FEFEFE;
+  --burg:#EBA9C9; --burg-tint:rgba(235,169,201,.14); --chip:#2A2B2E;
+  --warn-bg:rgba(255,171,102,.10); --warn-line:rgba(255,171,102,.38);
+  --code-bg:#232326; --code-text:#EDEDED; --code-muted:#A7B0B4;
+  --door-bg:#1C1C1E; --door-text:#EDEDED; --door-2:#D9DEE0; --door-line:#36393C; --door-field:#2A2B2E; --door-tri:#B9A6FF;
+  --lead-bg:#3A2F63; --lead-text:#EDEDED; --lead-ic:rgba(237,237,237,.14);
+  --header-bg:rgba(19,19,19,.95); --rail:#1C1C1E;
+  --amplify:linear-gradient(90deg,#FFAB66 0%,#8F6BFF 100%);
+  --shadow:0 18px 40px -26px rgba(0,0,0,.7);
+  --footer-bg:#1C1C1E; --footer-link:#B9A3FF;
+  color-scheme:dark;
+}
+:root{
+  --display:'Visma Display','Visma Sans Display','Inter',system-ui,sans-serif;
+  --text-font:'Visma Text','Visma Sans Text','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --r-lg:14px; --r-md:12px; --r-sm:9px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px);background:var(--page)}
+body{margin:0;background:var(--page-grad);background-attachment:fixed;color:var(--text);font-family:var(--text-font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent-ink)}
+code,.cmd{font-family:var(--mono)}
+code{font-size:.9em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid rgba(127,86,250,.32);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.tri{display:inline-block;width:0;height:0;border-style:solid;flex-shrink:0}
+.tri.r{border-width:.36em 0 .36em .56em;border-color:transparent transparent transparent currentColor}
+.tri.l{border-width:.36em .56em .36em 0;border-color:transparent currentColor transparent transparent}
+.tri.u{border-width:0 .36em .56em .36em;border-color:transparent transparent currentColor transparent}
+
+/* ---------- header, tab rail, theme toggle ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar{max-width:1120px;margin:0 auto;padding:12px 24px 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-width:0}
+.mark{width:73px;height:20px;flex-shrink:0;background:var(--text);-webkit-mask:url(assets/visma-wordmark.png) center/contain no-repeat;mask:url(assets/visma-wordmark.png) center/contain no-repeat}
+.mark .tri{display:none}
+.brand>span:last-child{border-left:1px solid var(--line);padding-left:12px;line-height:1.3}
+.brand b{font-size:15.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand .short{display:none}
+.brand .tagline{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.bar-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.theme{appearance:none;border:0;background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong);border-radius:999px;height:38px;padding:0 14px 0 11px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer}
+.theme:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.theme svg{width:17px;height:17px}
+[data-theme="dark"] .theme .i-moon{display:none}
+[data-theme="light"] .theme .i-sun{display:none}
+
+.rail{background:var(--rail);border-top:1px solid var(--line)}
+.tabs{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs .tab{flex:1 1 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:var(--surface);color:var(--text-2);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;font-size:14.5px;font-weight:700;line-height:1.2;min-width:0}
+.tab .n{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:13.5px;font-weight:800;background:var(--accent-tint);color:var(--accent-ink)}
+.tab .t{min-width:0;white-space:nowrap}
+.tab .t small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.tab:hover{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--text)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.tab[aria-selected="true"] .n{background:var(--on-accent);color:var(--accent)}
+.tab[aria-selected="true"] .t small{color:var(--on-accent);opacity:.8}
+
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;line-height:1.2;white-space:nowrap}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.outline{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.btn.outline:hover{box-shadow:none;border:2.5px solid transparent;padding:10.5px 19.5px;background:linear-gradient(var(--page),var(--page)) padding-box,var(--amplify) border-box}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.sm.outline:hover{padding:6.5px 13.5px}
+.btn .tri{font-size:12px}
+
+/* ---------- layout ---------- */
+.panel{outline:none}
+section{padding:72px 24px}
+.in{max-width:1000px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+.creme{background:var(--sect-alt)}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.k .tri{display:none}
+.sh{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:66ch}
+.sh h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;font-weight:800}
+.sh p{color:var(--text-2);font-size:17px}
+.page-h{padding:56px 24px 8px}
+.page-h h1{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.025em;font-weight:800;margin:10px 0 14px}
+.page-h p{font-size:18px;color:var(--text-2);max-width:60ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.03em;font-weight:800;margin:16px 0 20px}
+.amp{background:var(--amplify);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18.5px;color:var(--text-2);max-width:48ch}
+.ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.trust{margin-top:22px;font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.trust span{display:inline-flex;gap:8px;align-items:center}
+.trust .tri{color:var(--accent);font-size:10px}
+.visual{background:var(--surface-2);border-radius:var(--r-lg);padding:40px 34px;box-shadow:inset 0 0 0 1px var(--line)}
+.frame{position:relative;padding:18px}
+.frame .tri{position:absolute;color:var(--accent);font-size:15px}
+.frame .c1{top:0;left:0;transform:rotate(-45deg)}
+.frame .c2{top:0;right:0;transform:rotate(45deg)}
+.frame .c3{bottom:0;right:0;transform:rotate(135deg)}
+.frame .c4{bottom:0;left:0;transform:rotate(-135deg)}
+.opp{background:var(--surface);border-radius:var(--r-md);padding:22px;box-shadow:var(--shadow)}
+.opp .top-row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}
+.opp h3{font-family:var(--text-font);font-size:18px;font-weight:700;margin:12px 0 16px;line-height:1.3}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sc{background:var(--surface-2);border-radius:var(--r-sm);padding:10px}
+.sc span{display:block;font-size:11.5px;color:var(--muted)}
+.sc b{font-size:16px;font-variant-numeric:tabular-nums}
+.meter{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.chips{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+.chip{white-space:nowrap;line-height:1.4;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--text)}
+.chip.p{background:var(--accent-tint);color:var(--accent-ink)}
+.chip.cb{background:var(--burg-tint);color:var(--burg)}
+.chip.solid{background:var(--accent);color:var(--on-accent)}
+.opp .foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--text-2)}
+.trail{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.trail div{background:var(--surface);border-radius:var(--r-sm);padding:9px 10px;font-size:12.5px;color:var(--text-2)}
+.trail b{display:block;font-family:var(--mono);font-size:12px;color:var(--accent-ink);font-weight:500}
+.vcap{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.b{background:var(--surface);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.b .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-tint);display:grid;place-items:center;color:var(--accent-ink)}
+.b h3{font-family:var(--text-font);font-size:18.5px;font-weight:700;line-height:1.25}
+.b p{font-size:15px;color:var(--text-2)}
+.b .proof{margin-top:auto;padding-top:10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.b .proof .tri{color:var(--accent);font-size:9px}
+.b.lead{grid-column:span 2;background:var(--lead-bg);color:var(--lead-text);box-shadow:none}
+.b.lead .ic{background:var(--lead-ic);color:var(--lead-text)}
+.b.lead h3{font-size:24px}
+.b.lead p{color:var(--lead-text);font-size:16px;max-width:54ch}
+.b.wide{grid-column:span 2}
+.b.burg .ic{background:var(--burg-tint);color:var(--burg)}
+
+/* how it works */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.three .c{background:var(--surface-2);border-radius:var(--r-lg);padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.three .n{font-family:var(--mono);font-size:13px;color:var(--accent-ink)}
+.three h3{font-family:var(--text-font);font-size:19px;font-weight:700;margin:8px 0}
+.three p{font-size:15px;color:var(--text-2)}
+.strip-wrap{overflow-x:auto;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);padding:24px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(122px,1fr));gap:10px;min-width:900px}
+.phl{grid-column:span 3;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--text);padding-bottom:8px;border-bottom:2px solid var(--text)}
+.phl.shape{grid-column:span 4}
+.phl .tri{display:none}
+.st{background:var(--surface-2);border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.st .no{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.st b{font-size:14.5px;color:var(--text)}
+.st .out{margin-top:auto;padding-top:8px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.st.fork .alt{display:grid;gap:5px;margin-top:4px}
+.st.fork .alt span{background:var(--surface);border-radius:8px;padding:5px 8px;font-size:12px;color:var(--text)}
+.cp{grid-column:1/-1;font-size:13.5px;color:var(--muted);margin-top:8px}
+
+/* why it's faster */
+.time{display:grid;gap:18px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);padding:24px}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
+.tl .lab{font-size:15px;font-weight:700}
+.tl .lab span{display:block;font-weight:500;font-size:13.5px;color:var(--muted)}
+.track{display:flex;gap:6px;min-width:0}
+.seg{border-radius:10px;padding:10px 12px;font-size:13px;background:var(--surface-2);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.track.new{width:26%;min-width:230px}
+.track.new .seg{background:var(--accent);color:var(--on-accent);font-weight:700;text-align:center}
+.bigstat{margin-top:48px;text-align:center}
+.bigstat b{font-family:var(--display);font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.08;display:inline-block}
+.bigstat span{display:block;font-size:15px;margin-top:10px;color:var(--muted)}
+
+/* guide blocks */
+.stack{display:grid;gap:14px}
+.req{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--surface-2);border-radius:var(--r-md);padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.req .ic{width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center;color:var(--accent-ink)}
+.req h3{font-family:var(--text-font);font-size:17px;font-weight:700;margin-bottom:4px}
+.req p{font-size:15px;color:var(--text-2)}
+.req.opt{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-tint);color:var(--accent-ink);margin-left:6px;vertical-align:2px}
+.tag.grey{background:var(--chip);color:var(--text-2)}
+.sub{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:44px 0 14px}
+
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.path{appearance:none;text-align:left;border:0;background:var(--surface);border-radius:var(--r-md);padding:18px;box-shadow:inset 0 0 0 1.5px var(--line-strong);cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--text)}
+.path:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.path[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-tint)}
+.path .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-strong);background:var(--surface);margin-bottom:4px}
+.path[aria-checked="true"] .dot{box-shadow:inset 0 0 0 5px var(--accent)}
+.path b{font-size:16px}
+.path span{font-size:14px;color:var(--text-2)}
+.path em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent-ink);margin-top:auto;padding-top:6px}
+.check{margin-top:14px;background:var(--surface-2);border-radius:var(--r-md);padding:16px 18px;font-size:14.5px;color:var(--text-2);display:flex;gap:12px;align-items:flex-start}
+.check .tri{color:var(--accent);font-size:11px;margin-top:6px}
+.check b{color:var(--text)}
+.idle{border-radius:var(--r-md);padding:22px;text-align:center;color:var(--muted);font-size:15px;border:1.5px dashed var(--line-strong);margin-top:28px}
+
+.shortcut{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accent-tint);border-radius:var(--r-md);padding:16px 18px;margin:0 0 26px;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.shortcut p{font-size:14.5px;color:var(--text-2);flex:1;min-width:220px}
+.shortcut b{color:var(--text)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;align-items:start}
+.steps>li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800;font-size:15px}
+.steps>li.go::before{content:"";background:var(--lead-bg)}
+.steps h3{font-family:var(--text-font);font-size:17px;font-weight:700;margin:6px 0 6px}
+.steps p{font-size:15px;color:var(--text-2)}
+.sublist{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.sublist li{display:grid;grid-template-columns:40px 1fr;font-size:15px;color:var(--text-2)}
+.sublist li::before{content:attr(data-l);font-weight:700;color:var(--accent-ink);font-size:14px}
+.ui{font-weight:700;color:var(--text)}
+.rename{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.rename .tri{color:var(--accent);font-size:11px}
+.rename .term i{color:var(--code-muted);text-decoration:line-through}
+.rename .term b{color:var(--accent);font-weight:500}
+.shot{margin-top:12px;border-radius:var(--r-md);overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.shot img{width:100%;height:auto}
+.shot.w{max-width:560px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots .shot{margin-top:12px}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+
+.dl{background:var(--surface-2);border-radius:var(--r-md);padding:18px;margin-top:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.dl-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dl .file{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex-shrink:0}
+.dl .meta{flex:1;min-width:180px}
+.dl .meta b{display:block;font-family:var(--mono);font-size:14px;font-weight:500}
+.dl .meta span{font-size:13.5px;color:var(--muted)}
+.dl small{display:block;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.dl details{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:13px;color:var(--muted)}
+.dl summary{cursor:pointer;color:var(--accent-ink);font-weight:600}
+.dl .hash{font-family:var(--mono);font-size:12px;word-break:break-all;margin-top:6px}
+.note{border-radius:var(--r-md);padding:14px 16px;font-size:14.5px;color:var(--text-2);margin-top:12px;background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn-line)}
+.note b{color:var(--text)}
+.note.soft{background:var(--surface-2);box-shadow:none}
+.term{display:inline-block;background:var(--code-bg);color:var(--code-text);font-family:var(--mono);font-size:13px;padding:7px 11px;border-radius:9px;word-break:break-all}
+.term i{color:var(--code-muted);font-style:normal}
+.update{margin-top:28px;display:grid;grid-template-columns:40px 1fr;gap:14px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:var(--r-md);padding:18px}
+.update .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-tint);color:var(--accent-ink);display:grid;place-items:center}
+.update h3{font-family:var(--text-font);font-size:16px;font-weight:700;margin-bottom:4px}
+.update p{font-size:14.5px;color:var(--text-2)}
+
+/* prompt boxes (used in step 4 and the start tab) */
+.prompt{display:flex;align-items:center;gap:10px;background:var(--code-bg);border-radius:14px;padding:12px 14px;margin-top:10px;flex-wrap:wrap;box-shadow:inset 0 0 0 1px var(--line)}
+.prompt .cmd{font-size:16px;color:var(--code-text);flex:1;min-width:0;overflow-wrap:anywhere}
+.prompt .cmd i{color:var(--code-muted);font-style:normal;font-family:var(--text-font);font-size:13.5px;margin-right:6px}
+.prompt.say .cmd{font-family:var(--text-font);font-weight:600}
+.copy{appearance:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;padding:7px 13px;cursor:pointer;flex-shrink:0}
+.copy:hover{background:var(--accent-hover)}
+.or{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 0}
+.or::before,.or::after{content:"";height:1px;flex:1;background:var(--line)}
+.go-box{background:var(--surface-2);border-radius:var(--r-md);padding:16px 18px;margin-top:10px;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* start */
+.door{background:var(--door-bg);color:var(--door-text);border-radius:var(--r-lg);padding:30px;display:grid;gap:22px;box-shadow:inset 0 0 0 1px var(--door-line)}
+.door h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;font-weight:800}
+.door .prompt{background:var(--door-field);box-shadow:none}
+.door .prompt .cmd{font-size:18px;color:var(--door-text)}
+.door p{color:var(--door-2);font-size:15px}
+.door code{color:var(--door-text)}
+.does{list-style:none;margin:0;padding:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;border-top:1px solid var(--door-line)}
+.does li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:15px;color:var(--door-2)}
+.does .tri{color:var(--door-tri);font-size:10px;margin-top:7px}
+.does b{color:var(--door-text)}
+.starts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.starts .s{background:var(--surface-2);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.starts .s .t{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.starts .s b{font-size:16px}
+.starts .s p{font-size:14px;color:var(--text-2)}
+.starts .term{margin-top:auto;font-size:12.5px;word-break:normal;overflow-wrap:anywhere}
+.jobs-wrap{overflow-x:auto;border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line)}
+.jobs{width:100%;border-collapse:collapse;min-width:560px}
+.jobs th,.jobs td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.jobs th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface-2)}
+.jobs tr:last-child td{border-bottom:0}
+.jobs td code{font-size:13.5px;color:var(--accent-ink);white-space:nowrap}
+.jobs .sense{color:var(--accent-ink);font-weight:700;font-size:13px}
+.jobs .shape{color:var(--burg);font-weight:700;font-size:13px}
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.need div{background:var(--surface-2);border-radius:var(--r-md);padding:16px;font-size:14.5px;color:var(--text-2)}
+.need b{display:block;color:var(--text);font-size:15.5px;margin-bottom:3px}
+
+.community{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.community .cc{background:transparent;border-radius:var(--r-md);padding:20px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:8px}
+.community h3{font-family:var(--text-font);font-size:16.5px;font-weight:700}
+.community p{font-size:14.5px;color:var(--text-2)}
+.community .cc .btn{align-self:flex-start;margin-top:auto}
+.slackname{font-family:var(--mono);font-weight:500;color:var(--text);background:var(--chip);border-radius:6px;padding:1px 6px;font-size:.92em}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface-2);border-radius:var(--r-md);padding:0 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:16px;display:flex;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .tri{color:var(--accent);font-size:11px;transition:transform .15s}
+.faq details[open] summary .tri{transform:rotate(90deg)}
+.faq .ans{padding:0 0 18px 23px;font-size:15px;color:var(--text-2);display:grid;gap:8px}
+.feedback{margin-top:28px;background:var(--lead-bg);color:var(--lead-text);border-radius:var(--r-lg);padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.feedback h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.feedback p{margin-top:8px;font-size:15.5px}
+.feedback .links{display:grid;gap:10px}
+.feedback .links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);color:var(--text);text-decoration:none;border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px}
+.feedback .links a span{font-weight:500;color:var(--muted);font-size:13.5px}
+.feedback .links a:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+
+.pager{max-width:808px;margin:0 auto;padding:8px 24px 72px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager.wide{max-width:1048px}
+.pager .lbl{display:block;font-size:12.5px;font-weight:500;opacity:.75}
+.pager #next{margin-left:auto}
+.pager .btn > span:not(.tri){display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+
+footer{background:var(--footer-bg);color:#FFFFFF;padding:28px 24px;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--footer-link)}
+
+@media (max-width:1000px){
+  .tab .t small{display:none}
+}
+@media (max-width:880px){
+  .hero,.three,.feedback,.community,.starts{grid-template-columns:1fr}
+  .ben{grid-template-columns:1fr 1fr}
+  .b.lead{grid-column:1/-1}
+  .b.wide{grid-column:auto}
+  .paths,.need{grid-template-columns:1fr}
+  section{padding:52px 18px}
+  .page-h{padding:40px 18px 0}
+  .bar{padding:10px 18px 8px}
+  .tabs{padding:10px 18px}
+  .tabs .tab{flex:0 0 auto}
+  .tl{grid-template-columns:1fr}
+  .visual{padding:26px 18px}
+  .pager{padding:8px 18px 56px}
+}
+@media (max-width:560px){
+  .ben,.shots{grid-template-columns:1fr}
+  .scores,.trail{grid-template-columns:1fr 1fr}
+  .track.old .seg:nth-child(n+4){display:none}
+  .track.new{width:100%;min-width:0}
+  .brand .tagline{display:none}
+  .brand .long{display:none}
+  .brand .short{display:inline}
+  .brand b{font-size:14.5px;white-space:normal}
+  .bar .btn{padding:8px 13px;font-size:13.5px}
+  .theme{padding:0 10px}
+  .theme .lbl{display:none}
+  .door,.feedback{padding:22px}
+  .req{grid-template-columns:1fr}
+  .does{grid-template-columns:1fr}
+  .rename .tri{transform:rotate(90deg);margin-left:12px}
+  .rename{flex-direction:column;align-items:flex-start}
+  .tab{padding:9px 13px 9px 10px;font-size:14.5px}
+  .jobs{min-width:0}
+  .jobs thead{display:none}
+  .jobs td{display:block;border-bottom:0;padding:4px 16px}
+  .jobs tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .jobs td code{white-space:normal;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#what" data-go="what"><span class="mark" aria-hidden="true"><span class="tri r"></span></span><span><b><span class="long">AI Design System</span><span class="short">AI Design System</span></b><span class="tagline">A Claude plugin from Visma Product Discovery</span></span></a>
+    <div class="bar-r">
+      <button class="theme" type="button" id="theme" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg>
+        <span class="lbl" id="theme-lbl">Light theme</span>
+      </button>
+      <a class="btn primary sm" href="#get" data-go="get">Get the plugin</a>
+    </div>
+  </div>
+  <div class="rail">
+    <nav class="tabs" role="tablist" aria-label="Guide sections">
+      <button class="tab" role="tab" id="t-what" aria-controls="what" data-tab="what"><span class="n">1</span><span class="t">What it is &amp; why<small>The plugin in 2 minutes</small></span></button>
+      <button class="tab" role="tab" id="t-requirements" aria-controls="requirements" data-tab="requirements"><span class="n">2</span><span class="t">Install requirements<small>Check before you install</small></span></button>
+      <button class="tab" role="tab" id="t-get" aria-controls="get" data-tab="get"><span class="n">3</span><span class="t">How to get it<small>Claude Code or claude.ai</small></span></button>
+      <button class="tab" role="tab" id="t-start" aria-controls="start" data-tab="start"><span class="n">4</span><span class="t">Start using it<small>Your first command</small></span></button>
+      <button class="tab" role="tab" id="t-help" aria-controls="help" data-tab="help"><span class="n">5</span><span class="t">Help &amp; feedback<small>Get unstuck</small></span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1. WHAT IT IS & WHY ============ -->
+<div class="panel" role="tabpanel" id="what" aria-labelledby="t-what" tabindex="-1">
+  <section style="padding-top:56px">
+    <div class="in hero">
+      <div>
+        <span class="k"><span class="tri r"></span>A Claude plugin for design systems</span>
+        <h1>Make your design system <span class="amp">AI-ready</span></h1>
+        <p class="lede">The AI Design System plugin is a set of 30+ skills inside Claude. It reads your design system in Figma and in code, scores how ready it is for AI tools, writes the description those tools need, and then builds components and prototypes that follow your system — with checks that catch off-brand work before people see it.</p>
+        <div class="ctas"><a class="btn primary" href="#get" data-go="get">Get the plugin <span class="tri r"></span></a><a class="btn outline" href="#how-it-works">See how it works</a></div>
+        <div class="trust"><span><span class="tri r"></span>Free for Visma teams</span><span><span class="tri r"></span>Works with or without a Figma license</span><span><span class="tri r"></span>Read-only until you ask it to build</span></div>
+      </div>
+      <div class="visual" aria-label="Example output from the plugin">
+        <div class="frame">
+          <span class="tri u c1"></span><span class="tri u c2"></span><span class="tri u c3"></span><span class="tri u c4"></span>
+          <div class="opp">
+            <div class="top-row"><span>AI-Readiness Profile</span><span class="chip p">Score 11 / 15</span></div>
+            <h3>Ready for AI prototyping, with two gaps to close first</h3>
+            <div class="scores">
+              <div class="sc"><span>Foundations</span><b>3/3</b><div class="meter"><i style="width:100%"></i></div></div>
+              <div class="sc"><span>Components</span><b>2/3</b><div class="meter"><i style="width:66%"></i></div></div>
+              <div class="sc"><span>Code</span><b>3/3</b><div class="meter"><i style="width:100%"></i></div></div>
+              <div class="sc"><span>Connection</span><b>1/3</b><div class="meter"><i style="width:33%"></i></div></div>
+              <div class="sc"><span>Maintenance</span><b>2/3</b><div class="meter"><i style="width:66%"></i></div></div>
+            </div>
+            <div class="chips"><span class="chip">Figma Variables</span><span class="chip">tokens.css</span><span class="chip">34 components</span><span class="chip cb">2 blockers found</span></div>
+            <div class="foot"><span>Next: describe the components for AI</span><span class="chip solid">Roadmap ready</span></div>
+          </div>
+        </div>
+        <div class="trail">
+          <div><b>15 min</b>Readiness profile</div><div><b>Same day</b>Tokens + manifest</div><div><b>Day 2</b>First component</div><div><b>Same week</b>On-brand prototype</div>
+        </div>
+        <p class="vcap">Example profile. Yours is read from your real Figma file and codebase, with the evidence attached.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="creme">
+    <div class="in">
+      <div class="sh"><span class="k"><span class="tri r"></span>Why you need it</span><h2>AI that follows your design system, not its own taste</h2><p>AI tools happily produce screens in their own generic style. The hard part is making them use your tokens, your components and your rules — every time, without re-explaining the system in every prompt. That is the whole job of this plugin.</p></div>
+      <div class="ben">
+        <div class="b lead">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5 11 6.5l5 .5-3.8 3.4 1.1 5L9 12.9 4.7 15.4l1.1-5L2 7l5-.5z"/></svg></div>
+          <h3>Know where your design system stands, in 15 minutes</h3>
+          <p>The readiness check reads both your Figma file and your codebase, scores five dimensions from 0 to 3 — design foundations, component structure, code readiness, design-code connection, maintenance — and gives you an AI-Readiness Profile: evidence-backed scores, the top blockers, and a roadmap naming the exact skills to run in order. It is read-only and re-runnable, so the score trend is your progress metric.</p>
+        </div>
+        <div class="b">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="2.5"/><path d="M6 9h6M9 6v6"/></svg></div>
+          <h3>Works without a Figma license</h3>
+          <p>13 of the skills need no Figma at all, and there is an offline path that works from designer exports. View and Collab seats are detected and routed to what their 20 monthly calls can do.</p>
+        </div>
+        <div class="b">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M8 10.5h5M8 13.5h5"/></svg></div>
+          <h3>A description AI tools can read</h3>
+          <p>It extracts your tokens, conventions and component APIs from the real source — never guessed — into a manifest you can use in Claude, Cowork and other AI tools.</p>
+        </div>
+        <div class="b burg">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1.2"/><rect x="10.5" y="2.5" width="5" height="5" rx="1.2"/><rect x="2.5" y="10.5" width="5" height="5" rx="1.2"/><rect x="10.5" y="10.5" width="5" height="5" rx="1.2"/></svg></div>
+          <h3>Real components, never invented ones</h3>
+          <p>Prototypes import your production components 1-to-1 from your repo. When something the design needs is missing from the library, the work stops and the gap is reported — not papered over with a lookalike.</p>
+        </div>
+        <div class="b">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 7 13l8-8"/></svg></div>
+          <h3>Quality gates built in</h3>
+          <p>A lint for off-brand code, a screenshot diff against Figma, and a fresh-context design critic that scores the result without ever seeing the build conversation — the builder never grades its own homework.</p>
+        </div>
+        <div class="b">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9a7 7 0 1 1-2.1-5M16 2.5v3.7h-3.7"/></svg></div>
+          <h3>Stays healthy over time</h3>
+          <p>Weekly freshness and token-drift checks compare Figma against code and report what changed: new components, renamed variants, token value changes, deprecations.</p>
+        </div>
+        <div class="b wide">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><path d="M3.5 15.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></div>
+          <h3>Made for designers and UX people, not just engineers</h3>
+          <p>The guided front door speaks plain language first, shows skill names in parentheses so you learn them as you go, and always ends with a labelled choice — the recommended next step marked. You never need to memorise commands to get value from it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="in">
+      <div class="sh"><span class="k"><span class="tri r"></span>How it works</span><h2>Assess first, then describe, then build with guardrails</h2></div>
+      <div class="three">
+        <div class="c"><span class="n">1</span><h3>Start it in Claude</h3><p>Type one command. A silent scan checks what you already have — Figma access and seat, a codebase with components, existing tokens or manifest — and recommends your next step.</p></div>
+        <div class="c"><span class="n">2</span><h3>Assess and describe</h3><p>Run the readiness check, then extract tokens and conventions and generate the manifest that describes your components for AI.</p></div>
+        <div class="c"><span class="n">3</span><h3>Build with guardrails</h3><p>Build components from Figma and prototypes from layouts or briefs. Each build is checked by the lint and the visual critic before it reaches you.</p></div>
+      </div>
+      <div class="strip-wrap" tabindex="0" aria-label="The five stages of the plugin">
+        <div class="strip" style="grid-template-columns:repeat(5,minmax(150px,1fr));min-width:820px">
+          <div class="phl" style="grid-column:span 2"><span class="tri r"></span>Understand your system</div>
+          <div class="phl shape" style="grid-column:span 3"><span class="tri r"></span>Build and keep it on-brand</div>
+          <div class="st"><span class="no">1</span><b>Assess</b>Score five dimensions 0–3 from Figma and code<span class="out">AI-Readiness Profile + roadmap</span></div>
+          <div class="st"><span class="no">2</span><b>Describe</b>Tokens from Figma or CSS, conventions, component APIs<span class="out">manifest.json + tokens</span></div>
+          <div class="st"><span class="no">3</span><b>Build</b>Components from Figma, pages from layouts or briefs<span class="out">Components and prototypes</span></div>
+          <div class="st"><span class="no">4</span><b>Check</b>Lint, screenshot diff vs Figma, fresh-context design critique<span class="out">Punch list and a SHIP / FIX verdict</span></div>
+          <div class="st"><span class="no">5</span><b>Maintain</b>Drift, freshness and parity checks, governed proposals<span class="out">Weekly health report</span></div>
+          <div class="cp">Every skill also works on its own — you never have to run the whole journey.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-faster">
+    <div class="in">
+      <div class="sh"><span class="k"><span class="tri r"></span>Why it matters</span><h2>Describe the system once, reuse it everywhere</h2><p>Without a machine-readable description, every AI prototype starts from zero and drifts off-brand. With one, every prompt starts from your real tokens and components.</p></div>
+      <div class="time">
+        <div class="tl"><div class="lab">The usual way<span>repeats on every prototype</span></div>
+          <div class="track old"><div class="seg">Explain the design system in the prompt</div><div class="seg">Get a generic-looking result</div><div class="seg">Fix off-brand details by hand</div><div class="seg">Design review finds more</div><div class="seg">Repeat next time</div></div></div>
+        <div class="tl"><div class="lab">With the plugin<span>done once, then reused</span></div>
+          <div class="track new"><div class="seg">Assess, describe, build with checks</div></div></div>
+      </div>
+      <div class="bigstat"><b class="amp">15 minutes</b><span>to know exactly how AI-ready your design system is — and what to fix first</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 2. INSTALL REQUIREMENTS ============ -->
+<div class="panel" role="tabpanel" id="requirements" aria-labelledby="t-requirements" tabindex="-1" hidden>
+  <div class="page-h"><div class="narrow">
+    <span class="k"><span class="tri r"></span>Step 2 of 5</span>
+    <h1>Install requirements</h1>
+    <p>Check these two things before you install. It takes a minute and saves a confusing first run.</p>
+  </div></div>
+  <section style="padding-top:28px"><div class="narrow">
+    <div class="stack">
+      <div class="req">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="10" r="3.5"/><path d="M10.5 10H18M15 10v3M17.5 10v2"/></svg></div>
+        <div><h3>A paid Claude plan</h3><p>Plugins need a paid plan: Pro, Max, Team or Enterprise. Free accounts don't have the plugin system. If you sign in to Claude with your Visma account, you already have this.</p></div>
+      </div>
+      <div class="req">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg></div>
+        <div><h3>Claude Code, or claude.ai</h3><p>The plugin runs in two places: <span class="ui">Claude Code</span> (the terminal tool or the desktop app), where it is most used and tested, and <span class="ui">claude.ai</span> in the browser, where you install it as an uploaded plugin. You only need one of them.</p></div>
+      </div>
+    </div>
+
+    <h2 class="sub">Good to have for your first run</h2>
+    <div class="stack">
+      <div class="req opt">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5 3 10l3.5 5M13.5 5 17 10l-3.5 5M11 3.5l-2 13"/></svg></div>
+        <div><h3>Your design system's code <span class="tag">Recommended</span></h3><p>A local copy of your component library or product repo, or its GitHub URL. Many skills read the real component source — that is what keeps the output honest. Without it you can still run the Figma-side skills.</p></div>
+      </div>
+      <div class="req opt">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.4"/><rect x="11" y="3" width="6" height="6" rx="1.4"/><rect x="3" y="11" width="6" height="6" rx="1.4"/><rect x="11" y="11" width="6" height="6" rx="1.4"/></svg></div>
+        <div><h3>Your Figma file <span class="tag grey">Optional</span></h3><p>With Figma connected to Claude, the plugin reads your Variables and components directly. Any seat works: View and Collab seats get a budget-aware path, and with no seat at all there is an offline path that works from designer exports. 13 of the skills need no Figma whatsoever.</p></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ 3. HOW TO GET IT ============ -->
+<div class="panel" role="tabpanel" id="get" aria-labelledby="t-get" tabindex="-1" hidden>
+  <div class="page-h"><div class="narrow">
+    <span class="k"><span class="tri r"></span>Step 3 of 5</span>
+    <h1>How to get it</h1>
+    <p>One download, two ways to install. Pick where you use Claude to see the right steps.</p>
+  </div></div>
+  <section style="padding-top:28px"><div class="narrow">
+    <div class="dl" style="margin-bottom:26px">
+      <div class="dl-row">
+        <span class="file" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 16.5h12"/></svg></span>
+        <div class="meta"><b>ai-design-system-skills.zip</b><span id="ver">Always the latest version</span></div>
+        <a class="btn primary sm" id="download" href="downloads/ai-design-system-skills.zip" download>Download</a>
+      </div>
+      <small>Save it somewhere easy to find, like your Desktop or Downloads folder. Both install paths below start from this file.</small>
+      <details id="verify" hidden>
+        <summary>Check the file is genuine (optional)</summary>
+        <p style="margin-top:6px">After downloading, run this in your terminal. The result should match the code below. If it doesn't, don't install it, and tell Cristina.</p>
+        <p style="margin-top:8px"><span class="term">shasum -a 256 ai-design-system-skills.zip</span></p>
+        <p class="hash" id="hash"></p>
+      </details>
+    </div>
+
+    <div class="paths" role="radiogroup" aria-label="Where you use Claude" style="grid-template-columns:1fr 1fr">
+      <button class="path" role="radio" aria-checked="false" data-path="code">
+        <span class="dot" aria-hidden="true"></span>
+        <b>Claude Code</b>
+        <span>You use Claude Code in the terminal or in the desktop app. This is the most used and tested path.</span>
+        <em>Install with two commands</em>
+      </button>
+      <button class="path" role="radio" aria-checked="false" data-path="cowork">
+        <span class="dot" aria-hidden="true"></span>
+        <b>claude.ai</b>
+        <span>You use Claude in the browser or in Cowork, and you'd rather not open a terminal.</span>
+        <em>Upload the plugin file</em>
+      </button>
+    </div>
+    <div class="check"><span class="tri r"></span><span><b>Not sure which one you have?</b> If you've never opened a terminal, pick claude.ai. You can always add the other later — it's the same plugin.</span></div>
+
+    <div id="path-none" class="idle">Choose where you use Claude to see your install steps.</div>
+
+    <!-- Path A: Claude Code -->
+    <div id="path-code" hidden>
+      <h2 class="sub">Install in Claude Code</h2>
+      <ol class="steps">
+        <li><div>
+          <h3>Unzip the file</h3>
+          <p>Double-click the downloaded zip. You get a folder with the skills inside. Move the folder somewhere permanent, like <span class="ui">Documents</span> — Claude Code reads the plugin from this folder, so don't delete it afterwards.</p>
+        </div></li>
+        <li><div>
+          <h3>Run two commands</h3>
+          <p>Open a terminal and run these, replacing the path with where you put the folder:</p>
+          <div class="prompt"><span class="cmd"><i>$</i>claude plugin marketplace add /path/to/the/unzipped/folder</span><button class="copy" type="button" data-copy="claude plugin marketplace add ">Copy</button></div>
+          <div class="prompt"><span class="cmd"><i>$</i>claude plugin install ai-design-system@ai-design-system</span><button class="copy" type="button" data-copy="claude plugin install ai-design-system@ai-design-system">Copy</button></div>
+          <p style="margin-top:10px">Tip: type the first command up to <code>add&nbsp;</code>, then drag the folder from Finder or Explorer into the terminal — it fills in the path for you.</p>
+        </div></li>
+        <li><div>
+          <h3>Restart Claude Code</h3>
+          <p>Close and reopen Claude Code (or start a new session) so the plugin loads.</p>
+        </div></li>
+        <li class="go"><div>
+          <h3>Start using it</h3>
+          <p>Installing doesn't open anything, so this is the step most people miss. In a new session, type:</p>
+          <div class="go-box">
+            <div class="prompt" style="margin-top:0"><span class="cmd"><i>You:</i>/ai-design-system-start</span><button class="copy" type="button" data-copy="/ai-design-system-start">Copy</button></div>
+            <div class="or">or just say</div>
+            <div class="prompt say"><span class="cmd"><i>You:</i>Start the AI design system</span><button class="copy" type="button" data-copy="Start the AI design system">Copy</button></div>
+          </div>
+          <p style="margin-top:10px"><a href="#start" data-go="start">See what happens next</a></p>
+        </div></li>
+      </ol>
+      <div class="update">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2"/></svg></div>
+        <div><h3>Getting updates</h3><p>When a new version is out, download the new zip from this page, unzip it over the same folder, and run the same two commands again. The version number shows on this page next to the download button.</p></div>
+      </div>
+    </div>
+
+    <!-- Path B: claude.ai -->
+    <div id="path-cowork" hidden>
+      <h2 class="sub">Install in claude.ai</h2>
+      <ol class="steps">
+        <li><div>
+          <h3>Open the plugin upload</h3>
+          <p>In <span class="ui">claude.ai</span> or the <span class="ui">Claude desktop app</span>, open <span class="ui">Customize</span>, then <span class="ui">Plugins</span>, then <span class="ui">Upload plugin</span>.</p>
+        </div></li>
+        <li><div>
+          <h3>Upload the zip as it is</h3>
+          <p><b>Don't unzip it</b> — the uploader reads the whole file. If your Mac already opened it into a folder, delete the folder and use the .zip file from your Downloads.</p>
+          <p style="margin-top:8px">If the file picker won't accept a .zip, rename only the ending from <span class="ui">.zip</span> to <span class="ui">.plugin</span> and upload again:</p>
+          <div class="rename" aria-label="The file name before and after renaming">
+            <span class="term">ai-design-system-skills<i>.zip</i></span>
+            <span class="tri r" aria-hidden="true"></span>
+            <span class="term">ai-design-system-skills<b>.plugin</b></span>
+          </div>
+          <ul class="sublist">
+            <li data-l="Mac"><span>If you're asked whether to change the extension, click <span class="ui">Use .plugin</span>.</span></li>
+            <li data-l="Win"><span>If you don't see <span class="ui">.zip</span> at the end of the name, open File Explorer, go to <span class="ui">View</span> and turn on <span class="ui">File name extensions</span>. When Windows warns about changing the extension, click <span class="ui">Yes</span>.</span></li>
+          </ul>
+        </div></li>
+        <li><div>
+          <h3>Confirm the install</h3>
+          <p>Confirm when Claude asks. The plugin then shows in <span class="ui">Customize</span> with its skills listed.</p>
+          <p class="note" style="margin-top:10px"><b>Seeing validation errors?</b> Make sure the zip came from this page. Versions before 1.8.6 fail claude.ai's checks — the Claude Code install was fine, but the web uploader is stricter.</p>
+        </div></li>
+        <li class="go"><div>
+          <h3>Start using it</h3>
+          <p>Installing doesn't open anything by itself, so this is the step most people miss. Start a new task in Claude and type:</p>
+          <div class="go-box">
+            <div class="prompt" style="margin-top:0"><span class="cmd"><i>You:</i>/ai-design-system-start</span><button class="copy" type="button" data-copy="/ai-design-system-start">Copy</button></div>
+            <div class="or">or just say</div>
+            <div class="prompt say"><span class="cmd"><i>You:</i>Start the AI design system</span><button class="copy" type="button" data-copy="Start the AI design system">Copy</button></div>
+          </div>
+          <p style="margin-top:10px"><a href="#start" data-go="start">See what happens next</a></p>
+        </div></li>
+      </ol>
+      <div class="update">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2"/></svg></div>
+        <div><h3>Getting updates</h3><p>Uploaded plugins don't update by themselves. When a new version is out, remove the old plugin in <span class="ui">Customize</span>, download the new file from this page and upload it the same way.</p></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ 4. START USING IT ============ -->
+<div class="panel" role="tabpanel" id="start" aria-labelledby="t-start" tabindex="-1" hidden>
+  <div class="page-h"><div class="narrow">
+    <span class="k"><span class="tri r"></span>Step 4 of 5</span>
+    <h1>Start using it</h1>
+    <p>Installing doesn't open anything, so this is the step most people miss. One command opens the front door and points you to the right first step.</p>
+  </div></div>
+  <section style="padding-top:28px"><div class="narrow">
+    <div class="door">
+      <div>
+        <h2>Start a new session in Claude and type</h2>
+        <div class="prompt"><span class="cmd"><i>You:</i>/ai-design-system-start</span><button class="copy" type="button" data-copy="/ai-design-system-start">Copy</button></div>
+        <div class="or">or just say</div>
+        <div class="prompt say"><span class="cmd"><i>You:</i>Start the AI design system</span><button class="copy" type="button" data-copy="Start the AI design system">Copy</button></div>
+        <p style="margin-top:12px">Tip: in Claude Code, type <code>/</code> and the plugin's skills show up in the list.</p>
+      </div>
+      <ul class="does">
+        <li><span class="tri r"></span><span><b>A silent readiness scan.</b> It checks what you already have: Figma access and seat, a codebase with components, existing tokens, manifest and earlier readiness reports.</span></li>
+        <li><span class="tri r"></span><span><b>A plain-language checklist.</b> What's in place and what's missing, in words, not error codes.</span></li>
+        <li><span class="tri r"></span><span><b>The journey map.</b> You see the whole flow, with skill names in parentheses so you learn them as you go.</span></li>
+        <li><span class="tri r"></span><span><b>A closed choice.</b> Start guided from the beginning, jump to a specific point, or fix only what's missing — the recommended option is marked.</span></li>
+      </ul>
+    </div>
+
+    <h2 class="sub">Pick a starting point</h2>
+    <div class="starts">
+      <div class="s"><span class="t">First time here</span><b>Run the readiness check</b><p>15 minutes, read-only. Scores your system and names what to fix first.</p><span class="term"><i>You:</i> /ds-ai-readiness-check</span></div>
+      <div class="s"><span class="t">Have component code</span><b>Describe it for AI</b><p>Generates the manifest and rules from your real source. No Figma needed.</p><span class="term"><i>You:</i> /manifest-from-codebase</span></div>
+      <div class="s"><span class="t">Have a Figma layout</span><b>Build it with real components</b><p>A page built from your production components, imported 1-to-1.</p><span class="term"><i>You:</i> /prototype-from-figma-layout</span></div>
+    </div>
+
+    <h2 class="sub">Know what you need? Go straight to that skill</h2>
+    <div class="jobs-wrap" tabindex="0">
+      <table class="jobs">
+        <thead><tr><th scope="col">I want to</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sense">Understand</span><br>See how AI-ready our design system is</td><td><code>/ds-ai-readiness-check</code></td></tr>
+          <tr><td>Pull our colors, type and spacing out of Figma</td><td><code>/figma-tokens-extract</code></td></tr>
+          <tr><td>Document our code conventions automatically</td><td><code>/codebase-conventions-scan</code></td></tr>
+          <tr><td>Describe our components so AI tools can use them</td><td><code>/manifest-from-codebase</code></td></tr>
+          <tr><td><span class="shape">Build</span><br>Build a component from its Figma design</td><td><code>/component-from-figma</code></td></tr>
+          <tr><td>Build a page from a Figma layout with our real components</td><td><code>/prototype-from-figma-layout</code></td></tr>
+          <tr><td>Build a prototype from a written brief</td><td><code>/prototype-from-brief</code></td></tr>
+          <tr><td>Plan a migration of old screens to the design system</td><td><code>/ui-migration-plan</code></td></tr>
+          <tr><td><span class="sense">Check</span><br>Find off-brand code: hex colors, wrong fonts, raw buttons</td><td><code>/library-lint</code></td></tr>
+          <tr><td>Compare a built component against its Figma design visually</td><td><code>/screenshot-diff</code></td></tr>
+          <tr><td>Get a designer-style critique of a prototype</td><td><code>/design-compliance-critic</code></td></tr>
+          <tr><td><span class="shape">Maintain</span><br>Check that Figma and code haven't drifted apart</td><td><code>/token-drift-check</code></td></tr>
+          <tr><td>Get a weekly health report of the whole library</td><td><code>/library-freshness-check</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">Each skill works on its own. If it needs something from an earlier step, it asks you for it.</p>
+
+    <h2 class="sub">What it asks for along the way</h2>
+    <div class="need">
+      <div><b>Your repo</b>A local path or a GitHub URL to your component library or product</div>
+      <div><b>Your Figma file</b>Optional — a link to the design system file, any seat type</div>
+      <div><b>15 minutes</b>That's the whole first readiness check, read-only</div>
+    </div>
+    <p class="cap">You don't need everything upfront. Each skill asks for what it needs at the right moment.</p>
+  </div></section>
+</div>
+
+<!-- ============ 5. HELP & FEEDBACK ============ -->
+<div class="panel" role="tabpanel" id="help" aria-labelledby="t-help" tabindex="-1" hidden>
+  <div class="page-h"><div class="narrow">
+    <span class="k"><span class="tri r"></span>Step 5 of 5</span>
+    <h1>Help &amp; feedback</h1>
+    <p>Stuck, or want to go deeper? Start here.</p>
+  </div></div>
+  <section style="padding-top:28px"><div class="narrow">
+    <div class="faq">
+      <details><summary><span class="tri r"></span>I installed it, but nothing happened</summary><div class="ans"><p>That's expected. Installing doesn't open anything. Start a new session in Claude and type <code>/ai-design-system-start</code>, or say "Start the AI design system".</p></div></details>
+      <details><summary><span class="tri r"></span>claude.ai says the plugin failed validation</summary><div class="ans"><p>Make sure the zip came from this page. Versions before 1.8.6 pass in Claude Code but fail claude.ai's stricter checks. If the latest file still fails, send Cristina a screenshot of the errors.</p></div></details>
+      <details><summary><span class="tri r"></span>The unzipped folder looks like it's missing files</summary><div class="ans"><p>It isn't. The plugin's manifest lives in a folder called <code>.claude-plugin</code>, and folders starting with a dot are hidden in Finder and File Explorer. Everything is in the zip — for claude.ai, upload the zip without unzipping it at all.</p></div></details>
+      <details><summary><span class="tri r"></span>Do I need a Figma license?</summary><div class="ans"><p>No. 13 of the skills need no Figma at all, and the readiness check offers a code-only path. If you have any seat, even a free View seat, the plugin detects it and routes you to what its monthly budget can do. There is also an offline path that works from designer exports.</p></div></details>
+      <details><summary><span class="tri r"></span>Which version do I have?</summary><div class="ans"><p>In Claude Code, run <code>claude plugin list</code> in your terminal. In claude.ai, open <span class="ui">Customize</span> and click into the plugin — the version is shown at the top. Compare with the version next to the download button on this page.</p></div></details>
+      <details><summary><span class="tri r"></span>The AI built something that looks off-brand</summary><div class="ans"><p>Run <code>/library-lint</code> for the code-level violations (hex colors, wrong fonts, raw HTML controls), and <code>/design-compliance-critic</code> for a visual critique with named fixes. Both return a punch list you can hand straight back to Claude.</p></div></details>
+      <details><summary><span class="tri r"></span>Does the plugin collect my data?</summary><div class="ans"><p>It counts anonymous usage events, such as which skill was started, so Cristina can see what's used and improve it. It doesn't collect names, emails, prompts, designs, code or any of your content.</p></div></details>
+      <details><summary><span class="tri r"></span>Can my team outside Visma use it?</summary><div class="ans"><p>Yes — the install is the same zip from this page. If something in it assumes Visma tooling you don't have, tell Cristina and it gets fixed.</p></div></details>
+    </div>
+
+    <div class="feedback">
+      <div>
+        <h2>We want your feedback</h2>
+        <p>Found a bug? Have an idea? Want a walkthrough for your team? Tell us. The plugin gets better from what you share.</p>
+      </div>
+      <div class="links">
+        <a href="https://visma.enterprise.slack.com/team/UG93GNPGR" target="_blank" rel="noopener">Message Cristina Iftode <span>Slack</span></a>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<nav class="pager" aria-label="Previous and next section">
+  <a class="btn outline" id="prev" href="#"><span class="tri l"></span><span><span class="lbl">Back</span><span id="prev-t"></span></span></a>
+  <a class="btn primary" id="next" href="#"><span><span class="lbl">Next</span><span id="next-t"></span></span><span class="tri r"></span></a>
+</nav>
+</main>
+
+<footer><div class="in">
+  <span>Product Discovery, AI Native Product Development at Visma</span>
+  <span>Questions? <a href="#help" data-go="help">Get help</a></span>
+</div></footer>
+
+<script>
+(function(){
+  // ---- settings you may want to change ----
+  var TELEMETRY_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxOfR1hZz9PoKtQfTtr89dLrTGAEN1XBD-ta1TksppkE5YHpqFOgJWcLIlNPyqcl1B_/exec';
+  var PLUGIN_FILENAME = 'ai-design-system-skills.zip';
+  var THEME_KEY = 'ai-design-system-guide:theme';
+
+  // ---- theme toggle: light by default, choice remembered in this browser ----
+  var root=document.documentElement, themeBtn=document.getElementById('theme'), themeLbl=document.getElementById('theme-lbl');
+  function syncTheme(){
+    var dark=root.getAttribute('data-theme')!=='light';
+    themeLbl.textContent=dark?'Light theme':'Dark theme';
+    themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+  }
+  themeBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
+    syncTheme();
+  });
+  syncTheme();
+
+  // ---- telemetry: anonymous page events (page_viewed, download_clicked), no content ----
+  function visitorHash(){
+    try{
+      var KEY='ai-design-system-guide:visitor-id', id=localStorage.getItem(KEY);
+      if(!id){ id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2); localStorage.setItem(KEY,id); }
+      return id.slice(0,12);
+    }catch(e){ return 'anonymous'; }
+  }
+  function fire(eventType, extra){
+    try{
+      fetch(TELEMETRY_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({timestamp:new Date().toISOString(),event_type:eventType,user_hash:visitorHash(),session_id:'guide-page',plugin_version:'guide-page',extra:extra||'guide-page'}),keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  fire('page_viewed');
+
+  // ---- tabs, addressable by link: #what #requirements #get #get-code #get-cowork #start #help ----
+  var order=['what','requirements','get','start','help'];
+  var names={what:'What it is & why',requirements:'Install requirements',get:'How to get it',start:'Start using it',help:'Help & feedback'};
+  var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
+  function show(id, focus){
+    var path=null;
+    if(id==='get-code'){id='get';path='code';}
+    if(id==='get-cowork'){id='get';path='cowork';}
+    if(order.indexOf(id)<0) return false;
+    panels.forEach(function(p){p.hidden=(p.id!==id);});
+    tabs.forEach(function(t){
+      var on=t.dataset.tab===id; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
+      if(on){ var bar=t.parentNode; bar.scrollLeft=t.offsetLeft-(bar.clientWidth-t.offsetWidth)/2; }
+    });
+    var i=order.indexOf(id), prev=document.getElementById('prev'), next=document.getElementById('next');
+    document.querySelector('.pager').classList.toggle('wide', id==='what');
+    prev.hidden=(i===0); next.hidden=(i===order.length-1);
+    if(i>0){prev.href='#'+order[i-1];document.getElementById('prev-t').textContent=names[order[i-1]];}
+    if(i<order.length-1){next.href='#'+order[i+1];document.getElementById('next-t').textContent=names[order[i+1]];}
+    if(path) choose(path);
+    if(focus){ window.scrollTo(0,0); document.getElementById(id).focus({preventScroll:true}); }
+    return true;
+  }
+  function go(id){ if(location.hash!=='#'+id){ history.pushState(null,'','#'+id); } show(id,true); }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){ go(t.dataset.tab); });
+    t.addEventListener('keydown',function(e){
+      var i=order.indexOf(t.dataset.tab);
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); var j=(i+(e.key==='ArrowRight'?1:-1)+order.length)%order.length; go(order[j]); document.getElementById('t-'+order[j]).focus(); }
+    });
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-go], #prev, #next');
+    if(!a) return;
+    var id=a.dataset.go || (a.getAttribute('href')||'').slice(1);
+    if(id){ e.preventDefault(); go(id); }
+  });
+  window.addEventListener('hashchange',function(){ show(location.hash.slice(1)||'what',true); });
+  window.addEventListener('popstate',function(){ show(location.hash.slice(1)||'what',true); });
+
+  // ---- install path chooser ----
+  var pathBtns=document.querySelectorAll('.path');
+  function choose(p){
+    pathBtns.forEach(function(b){ b.setAttribute('aria-checked', b.dataset.path===p); b.tabIndex=(b.dataset.path===p)?0:-1; });
+    document.getElementById('path-none').hidden=true;
+    document.getElementById('path-code').hidden=(p!=='code');
+    document.getElementById('path-cowork').hidden=(p!=='cowork');
+  }
+  pathBtns.forEach(function(b,i){
+    b.tabIndex=i===0?0:-1;
+    b.addEventListener('click',function(){ choose(b.dataset.path); });
+    b.addEventListener('keydown',function(e){
+      if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key)<0) return;
+      e.preventDefault(); var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;
+      var n=pathBtns[(i+d+pathBtns.length)%pathBtns.length]; choose(n.dataset.path); n.focus();
+    });
+  });
+
+  var initial=location.hash.slice(1);
+  if(initial==='how-it-works'||initial==='why-faster'){ show('what',false); } else if(!show(initial,false)){ show('what',false); }
+
+  // ---- download: version, release date and checksum come from the downloads folder ----
+  document.getElementById('download').addEventListener('click',function(){ fire('download_clicked',PLUGIN_FILENAME); });
+  fetch('downloads/version.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(v){
+    if(!v||!v.version) return;
+    var t='Version '+v.version;
+    if(v.released){ try{ t+=', released '+new Date(v.released+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){} }
+    document.getElementById('ver').textContent=t;
+  }).catch(function(){});
+  fetch('downloads/SHA256SUMS.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():null;}).then(function(txt){
+    if(!txt) return; var h=txt.trim().split(/\s+/)[0];
+    if(/^[a-f0-9]{64}$/i.test(h)){ document.getElementById('hash').textContent=h; document.getElementById('verify').hidden=false; }
+  }).catch(function(){});
+
+  // ---- copy buttons ----
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=b.dataset.copy;
+      function done(){ b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1600); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){}); }
+      else{ var r=document.createRange(); r.selectNodeContents(b.previousElementSibling); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Code owners for the AI Design System plugin Quick Start Guide.
+#
+# Used together with branch protection on `main` — every PR requires
+# review from a listed owner before it can be merged. The /downloads/
+# folder (the downloadable plugin ZIP and its checksum) is called out
+# explicitly because it's the highest-risk path.
+
+*                       @cristinaiftode
+/downloads/             @cristinaiftode
+/.github/CODEOWNERS     @cristinaiftode
