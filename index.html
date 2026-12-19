@@ -400,6 +400,45 @@ footer a{color:var(--footer-link)}
   .jobs tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
   .jobs td code{white-space:normal;overflow-wrap:anywhere}
 }
+
+/* ---------- skills map (How it works) ---------- */
+.map{background:var(--surface);border-radius:var(--r-lg);padding:26px 24px;box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.map .sides{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.map .side{border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.map .side.figma{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.map .side-h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
+.map .side.figma .side-h{color:var(--accent-ink)}
+.map .side p{font-size:14px;color:var(--text-2)}
+.map .between{display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:180px}
+.map .arrow{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--text-2);text-align:center}
+.map .arrow svg{width:100%;max-width:170px;height:14px;color:var(--accent);flex:none}
+.map .downlink{display:flex;justify-content:center;margin:8px 0;color:var(--muted)}
+.gatesband{border:1.5px dashed var(--accent);border-radius:var(--r-md);padding:14px 16px;display:flex;gap:10px 24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.gate{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.gate svg{color:var(--accent-ink);flex:none}
+.gatesband .why{flex-basis:100%;text-align:center;color:var(--muted);font-size:13px}
+.map .outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.map .out{background:var(--surface-2);border-radius:var(--r-sm);padding:14px;font-size:13.5px;box-shadow:inset 0 0 0 1px var(--line)}
+.map .out b{display:flex;gap:7px;align-items:center;font-size:14.5px;margin-bottom:4px}
+.map .out b svg{color:var(--accent-ink);flex:none}
+.map .out p{color:var(--text-2)}
+
+/* ---------- three ways in ---------- */
+.foryou{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.you{background:var(--surface-2);border-radius:var(--r-lg);padding:22px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:6px}
+.you>svg{color:var(--accent-ink);margin-bottom:6px}
+.you b{font-size:16.5px}
+.you p{font-size:14.5px;color:var(--text-2);margin-bottom:8px}
+.youchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.skillchip{font-family:var(--mono);font-size:12.5px;background:var(--accent-tint);color:var(--accent-ink);border-radius:999px;padding:3px 10px;display:inline-block}
+@media (max-width:880px){
+  .map .sides{grid-template-columns:1fr}
+  .map .between{min-width:0;flex-direction:row;justify-content:space-around;gap:10px}
+  .map .arrow svg{transform:rotate(90deg);max-width:34px;width:34px;height:34px}
+  .map .arrow:last-child svg{transform:rotate(90deg) scaleX(-1)!important}
+  .map .outputs{grid-template-columns:1fr}
+  .foryou{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -437,7 +476,7 @@ footer a{color:var(--footer-link)}
         <h1>Make your design system <span class="amp">AI-ready</span></h1>
         <p class="lede">The AI Design System plugin is a set of 30+ skills inside Claude. It reads your design system in Figma and in code, scores how ready it is for AI tools, writes the description those tools need, and then builds components and prototypes that follow your system, with checks that catch off-brand work before people see it.</p>
         <div class="ctas"><a class="btn primary" href="#get" data-go="get">Get the plugin <span class="tri r"></span></a><a class="btn outline" href="#how-it-works">See how it works</a></div>
-        <div class="trust"><span><span class="tri r"></span>Free for Visma teams</span><span><span class="tri r"></span>Works with or without a Figma license</span><span><span class="tri r"></span>Read-only until you ask it to build</span></div>
+        <div class="trust"><span><span class="tri r"></span>Read-only until you ask it to build</span></div>
       </div>
       <div class="visual" aria-label="Example output from the plugin">
         <div class="frame">
@@ -464,15 +503,68 @@ footer a{color:var(--footer-link)}
     </div>
   </section>
 
+  <section class="creme" id="how-it-works">
+    <div class="in">
+      <div class="sh"><span class="k"><span class="tri r"></span>How it works</span><h2>One picture: your Figma, your code, and what gets built between them</h2><p>The plugin connects the two sides you already have. Everything it builds passes three checks before you see it.</p></div>
+      <div class="map" aria-label="How the skills connect Figma and code">
+        <div class="sides">
+          <div class="side figma">
+            <div class="side-h"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg>Your Figma</div>
+            <p>It reads your Variables, components and naming, and checks whether the file is really a system. Tokens come out of Figma, or out of designer exports when you have no license.</p>
+          </div>
+          <div class="between">
+            <div class="arrow"><svg viewBox="0 0 170 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h156m0 0-7-5m7 5-7 5" stroke-width="1.6"/></svg>build code from Figma</div>
+            <div class="arrow"><svg viewBox="0 0 170 14" fill="none" stroke="currentColor" style="transform:scaleX(-1)" aria-hidden="true"><path d="M4 7h156m0 0-7-5m7 5-7 5" stroke-width="1.6"/></svg>build Figma from code</div>
+          </div>
+          <div class="side code">
+            <div class="side-h"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Your code</div>
+            <p>It reads your real components and conventions, checks whether the repo has a usable component layer, and describes it so AI stops guessing.</p>
+          </div>
+        </div>
+        <div class="downlink"><svg width="16" height="26" viewBox="0 0 16 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 1v19m0 0-5-5m5 5 5-5" stroke-width="1.6"/></svg></div>
+        <div class="gatesband">
+          <span class="gate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>a code lint</span>
+          <span class="gate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>a fresh-eyes design critique</span>
+          <span class="gate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21l-4-4ZM8 12l2 2M12 8l2 2"/></svg>pixel and value checks against Figma</span>
+          <p class="why">Everything below passes these three gates. They catch what each other miss.</p>
+        </div>
+        <div class="outputs">
+          <div class="out"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Prototype</b>
+            <p>A real screen from one written paragraph or a Figma layout, using only your real components. Missing ones stop the run.</p></div>
+          <div class="out"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h7v13H4zM13 4h7v13h-7z" opacity=".5"/><path d="m9 17 4-4"/></svg>Migrate old UI</b>
+            <p>Move old hand-styled screens onto the system, screen by screen, each one checked before the next.</p></div>
+          <div class="out"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>Maintain</b>
+            <p>Weekly reports on what changed in Figma, what went stale in code, what got renamed.</p></div>
+        </div>
+      </div>
+      <p class="cap" style="margin-top:12px">Every box on this map is one or two of the skills. The full list, with what to type, is under <a href="#start" data-go="start">Start using it</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="in">
+      <div class="sh"><span class="k"><span class="tri r"></span>Is this for you?</span><h2>Three ways in</h2><p>Three situations this plugin was built for. If one of them is yours, start there.</p></div>
+      <div class="foryou">
+        <div class="you"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <b>"I don't know where to start."</b>
+          <p>The front door looks at what you already have and routes you, with one labelled choice at a time, no jargon.</p>
+          <div class="youchips"><span class="skillchip">/ai-design-system-start</span></div></div>
+        <div class="you"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+          <b>"We have Figma and code today."</b>
+          <p>A 15-minute assessment scores five dimensions from 0 to 3 with evidence, and hands you a roadmap naming the skills to run, in order.</p>
+          <div class="youchips"><span class="skillchip">/ds-ai-readiness-check</span></div></div>
+        <div class="you"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V8l5-4 5 4M9 20v-6h4v6M14 12h6v8M4 20h16"/></svg>
+          <b>"Our app's UI predates the system."</b>
+          <p>Plan once, with every screen scored and ordered, then migrate one screen per run, each proven unbroken and on-system before the next.</p>
+          <div class="youchips"><span class="skillchip">/ui-migration-plan</span><span class="skillchip">/migrate-screen</span></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="creme">
     <div class="in">
       <div class="sh"><span class="k"><span class="tri r"></span>Why you need it</span><h2>AI that follows your design system, not its own taste</h2><p>AI tools happily produce screens in their own generic style. The hard part is making them use your tokens, your components and your rules, every time, without re-explaining the system in every prompt. That is the whole job of this plugin.</p></div>
       <div class="ben">
-        <div class="b lead">
-          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5 11 6.5l5 .5-3.8 3.4 1.1 5L9 12.9 4.7 15.4l1.1-5L2 7l5-.5z"/></svg></div>
-          <h3>Know where your design system stands, in 15 minutes</h3>
-          <p>The readiness check reads both your Figma file and your codebase, scores five dimensions from 0 to 3 (design foundations, component structure, code readiness, design-code connection, maintenance) and gives you an AI-Readiness Profile: evidence-backed scores, the top blockers, and a roadmap naming the exact skills to run in order. It is read-only and re-runnable, so the score trend is your progress metric.</p>
-        </div>
         <div class="b">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="2.5"/><path d="M6 9h6M9 6v6"/></svg></div>
           <h3>Works without a Figma license</h3>
@@ -483,63 +575,12 @@ footer a{color:var(--footer-link)}
           <h3>A description AI tools can read</h3>
           <p>It extracts your tokens, conventions and component APIs from the real source, never guessed, into a manifest you can use in Claude, Cowork and other AI tools.</p>
         </div>
-        <div class="b burg">
-          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1.2"/><rect x="10.5" y="2.5" width="5" height="5" rx="1.2"/><rect x="2.5" y="10.5" width="5" height="5" rx="1.2"/><rect x="10.5" y="10.5" width="5" height="5" rx="1.2"/></svg></div>
-          <h3>Real components, never invented ones</h3>
-          <p>Prototypes import your production components 1-to-1 from your repo. When something the design needs is missing from the library, the work stops and the gap is reported, not papered over with a lookalike.</p>
-        </div>
         <div class="b">
-          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 7 13l8-8"/></svg></div>
-          <h3>Quality gates built in</h3>
-          <p>A lint for off-brand code, a screenshot diff against Figma, and a fresh-context design critic that scores the result without ever seeing the build conversation: the builder never grades its own homework.</p>
-        </div>
-        <div class="b">
-          <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9a7 7 0 1 1-2.1-5M16 2.5v3.7h-3.7"/></svg></div>
-          <h3>Stays healthy over time</h3>
-          <p>Weekly freshness and token-drift checks compare Figma against code and report what changed: new components, renamed variants, token value changes, deprecations.</p>
-        </div>
-        <div class="b wide">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><path d="M3.5 15.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></div>
           <h3>Made for designers and UX people, not just engineers</h3>
-          <p>The guided front door speaks plain language first, shows skill names in parentheses so you learn them as you go, and always ends with a labelled choice, with the recommended next step marked. You never need to memorise commands to get value from it.</p>
+          <p>The guided front door speaks plain language first, shows skill names in parentheses so you learn them as you go, and always ends with a labelled choice, with the recommended next step marked.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="how-it-works">
-    <div class="in">
-      <div class="sh"><span class="k"><span class="tri r"></span>How it works</span><h2>Assess first, then describe, then build with guardrails</h2></div>
-      <div class="three">
-        <div class="c"><span class="n">1</span><h3>Start it in Claude</h3><p>Type one command. A silent scan checks what you already have (Figma access and seat, a codebase with components, existing tokens or manifest) and recommends your next step.</p></div>
-        <div class="c"><span class="n">2</span><h3>Assess and describe</h3><p>Run the readiness check, then extract tokens and conventions and generate the manifest that describes your components for AI.</p></div>
-        <div class="c"><span class="n">3</span><h3>Build with guardrails</h3><p>Build components from Figma and prototypes from layouts or briefs. Each build is checked by the lint and the visual critic before it reaches you.</p></div>
-      </div>
-      <div class="strip-wrap" tabindex="0" aria-label="The five stages of the plugin">
-        <div class="strip" style="grid-template-columns:repeat(5,minmax(150px,1fr));min-width:820px">
-          <div class="phl" style="grid-column:span 2"><span class="tri r"></span>Understand your system</div>
-          <div class="phl shape" style="grid-column:span 3"><span class="tri r"></span>Build and keep it on-brand</div>
-          <div class="st"><span class="no">1</span><b>Assess</b>Score five dimensions 0–3 from Figma and code<span class="out">AI-Readiness Profile + roadmap</span></div>
-          <div class="st"><span class="no">2</span><b>Describe</b>Tokens from Figma or CSS, conventions, component APIs<span class="out">manifest.json + tokens</span></div>
-          <div class="st"><span class="no">3</span><b>Build</b>Components from Figma, pages from layouts or briefs<span class="out">Components and prototypes</span></div>
-          <div class="st"><span class="no">4</span><b>Check</b>Lint, screenshot diff vs Figma, fresh-context design critique<span class="out">Punch list and a SHIP / FIX verdict</span></div>
-          <div class="st"><span class="no">5</span><b>Maintain</b>Drift, freshness and parity checks, governed proposals<span class="out">Weekly health report</span></div>
-          <div class="cp">Every skill also works on its own, you never have to run the whole journey.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="why-faster">
-    <div class="in">
-      <div class="sh"><span class="k"><span class="tri r"></span>Why it matters</span><h2>Describe the system once, reuse it everywhere</h2><p>Without a machine-readable description, every AI prototype starts from zero and drifts off-brand. With one, every prompt starts from your real tokens and components.</p></div>
-      <div class="time">
-        <div class="tl"><div class="lab">The usual way<span>repeats on every prototype</span></div>
-          <div class="track old"><div class="seg">Explain the design system in the prompt</div><div class="seg">Get a generic-looking result</div><div class="seg">Fix off-brand details by hand</div><div class="seg">Design review finds more</div><div class="seg">Repeat next time</div></div></div>
-        <div class="tl"><div class="lab">With the plugin<span>done once, then reused</span></div>
-          <div class="track new"><div class="seg">Assess, describe, build with checks</div></div></div>
-      </div>
-      <div class="bigstat"><b class="amp">15 minutes</b><span>to know exactly how AI-ready your design system is, and what to fix first</span></div>
     </div>
   </section>
 </div>
@@ -904,7 +945,7 @@ footer a{color:var(--footer-link)}
   });
 
   var initial=location.hash.slice(1);
-  if(initial==='how-it-works'||initial==='why-faster'){ show('what',false); } else if(!show(initial,false)){ show('what',false); }
+  if(initial==='how-it-works'){ show('what',false); } else if(!show(initial,false)){ show('what',false); }
 
   // ---- download: version, release date and checksum come from the downloads folder ----
   document.getElementById('download').addEventListener('click',function(){ fire('download_clicked',PLUGIN_FILENAME); });
