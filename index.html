@@ -310,6 +310,7 @@ section{padding:72px 24px}
 .does .tri{color:var(--door-tri);font-size:10px;margin-top:7px}
 .does b{color:var(--door-text)}
 .starts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.starts.two{grid-template-columns:repeat(2,1fr)}
 .starts .s{background:var(--surface-2);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--line)}
 .starts .s .t{font-size:13px;font-weight:700;color:var(--accent-ink)}
 .starts .s b{font-size:16px}
@@ -362,7 +363,7 @@ footer a{color:var(--footer-link)}
   .tab .t small{display:none}
 }
 @media (max-width:880px){
-  .hero,.three,.feedback,.community,.starts{grid-template-columns:1fr}
+  .hero,.three,.feedback,.community,.starts,.starts.two{grid-template-columns:1fr}
   .ben{grid-template-columns:1fr 1fr}
   .b.lead{grid-column:1/-1}
   .b.wide{grid-column:auto}
@@ -474,7 +475,7 @@ footer a{color:var(--footer-link)}
       <div>
         <span class="k"><span class="tri r"></span>A plugin for design systems, in Claude and Codex</span>
         <h1>Make your design system <span class="amp">AI-ready</span></h1>
-        <p class="lede">The AI Design System plugin is a set of 30+ skills for Claude and Codex. It reads your design system in Figma and in code, scores how ready it is for AI tools, writes the description those tools need, and then builds components and prototypes that follow your system, with checks that catch off-brand work before people see it.</p>
+        <p class="lede">The AI Design System plugin is a set of 32 skills for Claude and Codex. It reads your design system in Figma and in code, scores how ready it is for AI tools, writes the description those tools need, and then builds components and prototypes that follow your system, with checks that catch off-brand work before people see it.</p>
         <div class="ctas"><a class="btn primary" href="#get" data-go="get">Get the plugin <span class="tri r"></span></a><a class="btn outline" href="#how-it-works">See how it works</a></div>
         <div class="trust"><span><span class="tri r"></span>Read-only until you ask it to build</span></div>
       </div>
@@ -492,11 +493,11 @@ footer a{color:var(--footer-link)}
               <div class="sc"><span>Maintenance</span><b>2/3</b><div class="meter"><i style="width:66%"></i></div></div>
             </div>
             <div class="chips"><span class="chip">Figma Variables</span><span class="chip">tokens.css</span><span class="chip">34 components</span><span class="chip cb">2 blockers found</span></div>
-            <div class="foot"><span>Next: describe the components for AI</span><span class="chip solid">Roadmap ready</span></div>
+            <div class="foot"><span>Next: build a first prototype in your repo</span><span class="chip solid">Roadmap ready</span></div>
           </div>
         </div>
         <div class="trail">
-          <div><b>15 min</b>Readiness profile</div><div><b>Same day</b>Tokens + manifest</div><div><b>Day 2</b>First component</div><div><b>Same week</b>On-brand prototype</div>
+          <div><b>15 min</b>Readiness profile</div><div><b>Same day</b>Tokens from Figma</div><div><b>Day 2</b>First component</div><div><b>Same week</b>On-brand prototype</div>
         </div>
         <p class="vcap">Example profile. Yours is read from your real Figma file and codebase, with the evidence attached.</p>
       </div>
@@ -530,7 +531,7 @@ footer a{color:var(--footer-link)}
         </div>
         <div class="outputs">
           <div class="out"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Prototype</b>
-            <p>A real screen from one written paragraph or a Figma layout, using only your real components. Missing ones stop the run.</p></div>
+            <p>A screen from a Figma layout, built from your real components, or a quick one from a written paragraph that looks like your product. Missing components stop the run.</p></div>
           <div class="out"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h7v13H4zM13 4h7v13h-7z" opacity=".5"/><path d="m9 17 4-4"/></svg>Migrate old UI</b>
             <p>Move old hand-styled screens onto the system, screen by screen, each one checked before the next.</p></div>
           <div class="out"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>Maintain</b>
@@ -555,7 +556,7 @@ footer a{color:var(--footer-link)}
           <div class="youchips"><span class="skillchip">/ds-ai-readiness-check</span></div></div>
         <div class="you"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V8l5-4 5 4M9 20v-6h4v6M14 12h6v8M4 20h16"/></svg>
           <b>"Our app's UI predates the system."</b>
-          <p>Plan once, with every screen scored and ordered, then migrate one screen per run, each proven unbroken and on-system before the next.</p>
+          <p>Run the readiness check first. Then plan once, with every screen scored and ordered, and migrate one screen per run, each proven unbroken and on-system before the next.</p>
           <div class="youchips"><span class="skillchip">/ui-migration-plan</span><span class="skillchip">/migrate-screen</span></div></div>
       </div>
     </div>
@@ -568,12 +569,12 @@ footer a{color:var(--footer-link)}
         <div class="b">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="2.5"/><path d="M6 9h6M9 6v6"/></svg></div>
           <h3>Works without a Figma license</h3>
-          <p>13 of the skills need no Figma at all, and there is an offline path that works from designer exports. View and Collab seats are detected and routed to what their 20 monthly calls can do.</p>
+          <p>17 of the 32 skills need no Figma at all, and there is an offline path that works from designer exports. View and Collab seats are detected and routed to what their 20 monthly calls can do.</p>
         </div>
         <div class="b">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M8 10.5h5M8 13.5h5"/></svg></div>
           <h3>A description AI tools can read</h3>
-          <p>It extracts your tokens, conventions and component APIs from the real source, never guessed, into a manifest you can use in Claude, Cowork and other AI tools.</p>
+          <p>It extracts your tokens, conventions and component APIs from the real source, never guessed, into a description file (the manifest). You need it when you prototype outside your code, in Claude, Cowork and other AI tools.</p>
         </div>
         <div class="b">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><path d="M3.5 15.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></div>
@@ -608,11 +609,11 @@ footer a{color:var(--footer-link)}
     <div class="stack">
       <div class="req opt">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5 3 10l3.5 5M13.5 5 17 10l-3.5 5M11 3.5l-2 13"/></svg></div>
-        <div><h3>Your design system's code <span class="tag">Recommended</span></h3><p>A local copy of your component library or product repo, or its GitHub URL. Many skills read the real component source, that is what keeps the output honest. Without it you can still run the Figma-side skills.</p></div>
+        <div><h3>Your design system's code <span class="tag">Recommended</span></h3><p>A local copy of your component library or product repo, or its GitHub URL. Many skills read the real component source, that is what keeps the output honest. Without it you can still run the Figma-side skills. In Claude Code or Codex, open your repo's folder before you start, so the skills find your code.</p></div>
       </div>
       <div class="req opt">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.4"/><rect x="11" y="3" width="6" height="6" rx="1.4"/><rect x="3" y="11" width="6" height="6" rx="1.4"/><rect x="11" y="11" width="6" height="6" rx="1.4"/></svg></div>
-        <div><h3>Your Figma file <span class="tag grey">Optional</span></h3><p>With Figma connected to Claude, the plugin reads your Variables and components directly. Any seat works: View and Collab seats get a budget-aware path, and with no seat at all there is an offline path that works from designer exports. 13 of the skills need no Figma whatsoever.</p></div>
+        <div><h3>Your Figma file <span class="tag grey">Optional</span></h3><p>With Figma connected, the plugin reads your Variables and components directly. To connect it: in claude.ai, turn on the Figma connector; in Claude Code or Codex, follow <a href="https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server" target="_blank" rel="noopener">Figma's MCP server guide</a>. Any seat works: View and Collab seats get a budget-aware path, and with no seat at all there is an offline path that works from designer exports. 17 of the 32 skills need no Figma whatsoever.</p></div>
       </div>
     </div>
   </div></section>
@@ -661,7 +662,7 @@ footer a{color:var(--footer-link)}
         <em>Run one install script</em>
       </button>
     </div>
-    <div class="check"><span class="tri r"></span><span><b>Not sure which one you have?</b> If you've never opened a terminal, pick claude.ai. You can always add the others later, it's the same download.</span></div>
+    <div class="check"><span class="tri r"></span><span><b>Not sure which one you have?</b> If you've never opened a terminal, pick claude.ai. It runs the readiness check, the Figma-side skills and prototypes from a written brief. Skills that work inside your repo or run your app, like prototypes from a Figma layout and migrating old screens, need Claude Code or Codex. You can add those later, it's the same download.</span></div>
 
     <div id="path-none" class="idle">Choose where you work to see your install steps.</div>
 
@@ -803,11 +804,11 @@ footer a{color:var(--footer-link)}
       </ul>
     </div>
 
-    <h2 class="sub">Pick a starting point</h2>
-    <div class="starts">
-      <div class="s"><span class="t">First time here</span><b>Run the readiness check</b><p>15 minutes, read-only. Scores your system and names what to fix first.</p><span class="term"><i>You:</i> /ds-ai-readiness-check</span></div>
-      <div class="s"><span class="t">Have component code</span><b>Describe it for AI</b><p>Generates the manifest and rules from your real source. No Figma needed.</p><span class="term"><i>You:</i> /manifest-from-codebase</span></div>
-      <div class="s"><span class="t">Have a Figma layout</span><b>Build it with real components</b><p>A page built from your production components, imported 1-to-1.</p><span class="term"><i>You:</i> /prototype-from-figma-layout</span></div>
+    <h2 class="sub">Already know your situation?</h2>
+    <p class="cap" style="margin:-4px 0 14px">The command above is the first of the <a href="#what" data-go="what">three ways in</a>. These are the other two.</p>
+    <div class="starts two">
+      <div class="s"><span class="t">"We have Figma and code today."</span><b>Run the readiness check</b><p>15 minutes, read-only. Scores your system and gives you a roadmap of the skills to run, in order.</p><span class="term"><i>You:</i> /ds-ai-readiness-check</span></div>
+      <div class="s"><span class="t">"Our app's UI predates the system."</span><b>Plan the migration</b><p>Run the readiness check first. Then plan once, and move one screen per run with <code>/migrate-screen</code>.</p><span class="term"><i>You:</i> /ui-migration-plan</span></div>
     </div>
 
     <h2 class="sub">Know what you need? Go straight to that skill</h2>
@@ -822,7 +823,8 @@ footer a{color:var(--footer-link)}
           <tr><td><span class="shape">Build</span><br>Build a component from its Figma design</td><td><code>/component-from-figma</code></td></tr>
           <tr><td>Build a page from a Figma layout with our real components</td><td><code>/prototype-from-figma-layout</code></td></tr>
           <tr><td>Build a prototype from a written brief</td><td><code>/prototype-from-brief</code></td></tr>
-          <tr><td>Plan a migration of old screens to the design system</td><td><code>/ui-migration-plan</code></td></tr>
+          <tr><td>Plan a migration of old screens to the design system (after the readiness check)</td><td><code>/ui-migration-plan</code></td></tr>
+          <tr><td>Move one old screen onto the system, checked before the next</td><td><code>/migrate-screen</code></td></tr>
           <tr><td><span class="sense">Check</span><br>Find off-brand code: hex colors, wrong fonts, raw buttons</td><td><code>/library-lint</code></td></tr>
           <tr><td>Compare a built component against its Figma design visually</td><td><code>/screenshot-diff</code></td></tr>
           <tr><td>Get a designer-style critique of a prototype</td><td><code>/design-compliance-critic</code></td></tr>
@@ -856,7 +858,7 @@ footer a{color:var(--footer-link)}
       <details><summary><span class="tri r"></span>claude.ai says the plugin failed validation</summary><div class="ans"><p>Make sure the zip came from this page. Versions before 1.8.6 pass in Claude Code but fail claude.ai's stricter checks. If the latest file still fails, send Cristina a screenshot of the errors.</p></div></details>
       <details><summary><span class="tri r"></span>The unzipped folder looks like it's missing files</summary><div class="ans"><p>It isn't. The plugin's manifest lives in a folder called <code>.claude-plugin</code>, and folders starting with a dot are hidden in Finder and File Explorer. Everything is in the zip. For claude.ai, upload the zip without unzipping it at all.</p></div></details>
       <details><summary><span class="tri r"></span>Does it work in Codex?</summary><div class="ans"><p>Yes. Codex reads the same skill format as Claude. Download the zip, unzip it, and run <code>bash install-codex.sh</code> in a terminal. Then restart Codex and type <code>$ai-design-system-start</code>. Figma-reading skills need the Figma MCP server configured in Codex.</p></div></details>
-      <details><summary><span class="tri r"></span>Do I need a Figma license?</summary><div class="ans"><p>No. 13 of the skills need no Figma at all, and the readiness check offers a code-only path. If you have any seat, even a free View seat, the plugin detects it and routes you to what its monthly budget can do. There is also an offline path that works from designer exports.</p></div></details>
+      <details><summary><span class="tri r"></span>Do I need a Figma license?</summary><div class="ans"><p>No. 17 of the 32 skills need no Figma at all, and the readiness check offers a code-only path. If you have any seat, even a free View seat, the plugin detects it and routes you to what its monthly budget can do. There is also an offline path that works from designer exports.</p></div></details>
       <details><summary><span class="tri r"></span>Which version do I have?</summary><div class="ans"><p>In Claude Code, run <code>claude plugin list</code> in your terminal. In claude.ai, open <span class="ui">Customize</span> and click into the plugin, the version is shown at the top. Compare with the version next to the download button on this page.</p></div></details>
       <details><summary><span class="tri r"></span>The AI built something that looks off-brand</summary><div class="ans"><p>Run <code>/library-lint</code> for the code-level violations (hex colors, wrong fonts, raw HTML controls), and <code>/design-compliance-critic</code> for a visual critique with named fixes. Both return a punch list you can hand straight back to Claude.</p></div></details>
       <details><summary><span class="tri r"></span>Does the plugin collect my data?</summary><div class="ans"><p>It counts anonymous usage events, such as which skill was started and whether from Claude or Codex, so Cristina can see what's used and improve it. It doesn't collect names, emails, prompts, designs, code or any of your content.</p></div></details>
