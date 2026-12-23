@@ -539,6 +539,18 @@ footer a{color:var(--footer-link)}
         </div>
       </div>
       <p class="cap" style="margin-top:12px">Every box on this map is one or two of the skills. The full list, with what to type, is under <a href="#start" data-go="start">Start using it</a>.</p>
+
+      <div class="narrow" id="figma-to-code">
+        <h2 class="sub">What "build code from Figma" gives you</h2>
+        <p style="font-size:16px;color:var(--text-2);margin:0 0 20px">Not generic code. When you build a component from its Figma design (<code>/component-from-figma</code>), the plugin first looks at how your team already writes components, then writes the new one the same way. Engineers can keep it instead of rewriting it.</p>
+        <ol class="steps">
+          <li><div><h3>It reads how your team builds</h3><p>Your framework (React, Angular, Vue or Svelte), one of your existing components as the model, your tokens, your naming and your rules. It never falls back to React. If it can't tell your framework, it asks for an example component.</p></div></li>
+          <li><div><h3>It writes the component your way</h3><p>The same kind of files, folder, class names and tokens as your other components. It adds the component to your library's exports and describes it in the manifest and prompt rules, so the next AI run knows it exists.</p></div></li>
+          <li><div><h3>It checks the result before you see it</h3><p>No hard-coded colors or spacing, every token it uses really exists, and interactive parts like keyboard and focus work. If the Figma design uses a value that has no token, it stops and asks instead of hard-coding it.</p></div></li>
+          <li><div><h3>An engineer reviews it</h3><p>Like any other pull request. Where the component needs real data, like a table, the engineer connects it. The component itself is already built the way the team builds its components.</p></div></li>
+        </ol>
+        <p class="note soft"><b>Example.</b> A team's components are written in Angular, and a designer adds a new status badge to the Figma library. The plugin reads the team's existing Angular components and builds the badge the same way: a <code>badge.component.ts</code>, its template and its SCSS file, with the team's class prefix and tokens, exported from the library like the others. Then it runs the checks. The same works for React, Vue and Svelte.</p>
+      </div>
     </div>
   </section>
 
@@ -820,12 +832,13 @@ footer a{color:var(--footer-link)}
           <tr><td>Pull our colors, type and spacing out of Figma</td><td><code>/figma-tokens-extract</code></td></tr>
           <tr><td>Document our code conventions automatically</td><td><code>/codebase-conventions-scan</code></td></tr>
           <tr><td>Describe our components so AI tools can use them</td><td><code>/manifest-from-codebase</code></td></tr>
-          <tr><td><span class="shape">Build</span><br>Build a component from its Figma design</td><td><code>/component-from-figma</code></td></tr>
+          <tr><td><span class="shape">Build</span><br>Build a component from its Figma design, in your framework (React, Angular, Vue, Svelte) <a href="#what" data-go="what" data-to="figma-to-code">How it works</a></td><td><code>/component-from-figma</code></td></tr>
           <tr><td>Build a page from a Figma layout with our real components</td><td><code>/prototype-from-figma-layout</code></td></tr>
           <tr><td>Build a prototype from a written brief</td><td><code>/prototype-from-brief</code></td></tr>
           <tr><td>Plan a migration of old screens to the design system (after the readiness check)</td><td><code>/ui-migration-plan</code></td></tr>
           <tr><td>Move one old screen onto the system, checked before the next</td><td><code>/migrate-screen</code></td></tr>
-          <tr><td><span class="sense">Check</span><br>Find off-brand code: hex colors, wrong fonts, raw buttons</td><td><code>/library-lint</code></td></tr>
+          <tr><td><span class="sense">Check</span><br>Check that one component is fully wired: tokens, exports, manifest, no hard-coded values</td><td><code>/verify-component</code></td></tr>
+          <tr><td>Find off-brand code: hex colors, wrong fonts, raw buttons</td><td><code>/library-lint</code></td></tr>
           <tr><td>Compare a built component against its Figma design visually</td><td><code>/screenshot-diff</code></td></tr>
           <tr><td>Get a designer-style critique of a prototype</td><td><code>/design-compliance-critic</code></td></tr>
           <tr><td><span class="shape">Maintain</span><br>Check that Figma and code haven't drifted apart</td><td><code>/token-drift-check</code></td></tr>
@@ -963,7 +976,7 @@ footer a{color:var(--footer-link)}
     var a=e.target.closest('[data-go], #prev, #next');
     if(!a) return;
     var id=a.dataset.go || (a.getAttribute('href')||'').slice(1);
-    if(id){ e.preventDefault(); go(id); }
+    if(id){ e.preventDefault(); go(id); var to=a.dataset.to&&document.getElementById(a.dataset.to); if(to) to.scrollIntoView(); }
   });
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1)||'what',true); });
   window.addEventListener('popstate',function(){ show(location.hash.slice(1)||'what',true); });
