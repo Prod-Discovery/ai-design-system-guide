@@ -348,6 +348,31 @@ section{padding:72px 24px}
 .feedback .links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);color:var(--text);text-decoration:none;border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px}
 .feedback .links a span{font-weight:500;color:var(--muted);font-size:13.5px}
 .feedback .links a:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.feedback .links button{font:inherit;cursor:pointer;border:0;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);color:var(--text);border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px}
+.feedback .links button span{font-weight:500;color:var(--muted);font-size:13.5px}
+.feedback .links button:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.fb-form{margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
+.fb-form h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.fb-form .hint{margin-top:4px;color:var(--muted);font-size:14px}
+.fb-form fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+.fb-form legend,.fb-form label.q{display:block;font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.fb-form legend small,.fb-form label.q small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.fb-score,.fb-role{display:flex;flex-wrap:wrap;gap:8px}
+.fb-score label,.fb-role label{position:relative}
+.fb-score input,.fb-role input{position:absolute;opacity:0;width:1px;height:1px}
+.fb-score span,.fb-role span{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:44px;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:700;font-size:15px;cursor:pointer}
+.fb-score input:checked+span,.fb-role input:checked+span{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.fb-score input:focus-visible+span,.fb-role input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.fb-scale{display:flex;justify-content:space-between;max-width:270px;margin-top:6px;color:var(--muted);font-size:12.5px}
+.fb-form textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:10px 12px}
+.fb-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.fb-form .count{margin-top:4px;color:var(--muted);font-size:12.5px;text-align:right}
+.fb-form .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fb-err{color:var(--burg);font-size:14px;font-weight:600}
+.fb-note{margin-top:14px;color:var(--muted);font-size:13.5px}
+.fb-done{margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 26px;font-size:15.5px}
+.fb-done b{display:block;font-size:18px;margin-bottom:4px}
 
 .pager{max-width:808px;margin:0 auto;padding:8px 24px 72px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pager.wide{max-width:1048px}
@@ -874,7 +899,7 @@ footer a{color:var(--footer-link)}
       <details><summary><span class="tri r"></span>Do I need a Figma license?</summary><div class="ans"><p>No. 17 of the 32 skills need no Figma at all, and the readiness check offers a code-only path. If you have any seat, even a free View seat, the plugin detects it and routes you to what its monthly budget can do. There is also an offline path that works from designer exports.</p></div></details>
       <details><summary><span class="tri r"></span>Which version do I have?</summary><div class="ans"><p>In Claude Code, run <code>claude plugin list</code> in your terminal. In claude.ai, open <span class="ui">Customize</span> and click into the plugin, the version is shown at the top. Compare with the version next to the download button on this page.</p></div></details>
       <details><summary><span class="tri r"></span>The AI built something that looks off-brand</summary><div class="ans"><p>Run <code>/library-lint</code> for the code-level violations (hex colors, wrong fonts, raw HTML controls), and <code>/design-compliance-critic</code> for a visual critique with named fixes. Both return a punch list you can hand straight back to Claude.</p></div></details>
-      <details><summary><span class="tri r"></span>Does the plugin collect my data?</summary><div class="ans"><p>It counts anonymous usage events, such as which skill was started and whether from Claude or Codex, so Cristina can see what's used and improve it. It doesn't collect names, emails, prompts, designs, code or any of your content.</p></div></details>
+      <details><summary><span class="tri r"></span>Does the plugin collect my data?</summary><div class="ans"><p>It counts anonymous usage events, such as which skill was started and whether from Claude or Codex, so Cristina can see what's used and improve it. It doesn't collect names, emails, prompts, designs, code or any of your content. The only text it keeps is what you choose to write in the feedback form, stored with your score and without your name.</p></div></details>
       <details><summary><span class="tri r"></span>Can my team outside Visma use it?</summary><div class="ans"><p>Yes, the install is the same zip from this page. If something in it assumes Visma tooling you don't have, tell Cristina and it gets fixed.</p></div></details>
     </div>
 
@@ -886,8 +911,52 @@ footer a{color:var(--footer-link)}
       <div class="links">
         <a href="https://visma.enterprise.slack.com/team/UG93GNPGR" target="_blank" rel="noopener">Message Cristina Iftode <span>Slack</span></a>
         <a href="mailto:cristina.iftode@visma.com">cristina.iftode@visma.com <span>Email</span></a>
+        <button type="button" id="fb-open" aria-expanded="false" aria-controls="fb-form">Rate the plugin <span>1 minute</span></button>
       </div>
     </div>
+
+    <form class="fb-form" id="fb-form" hidden novalidate>
+      <h3>How is the plugin working for you?</h3>
+      <p class="hint">Only the score is required. It's anonymous: we don't ask for your name or email.</p>
+      <fieldset>
+        <legend>Your score</legend>
+        <div class="fb-score">
+          <label><input type="radio" name="rating" value="1"><span>1</span></label>
+          <label><input type="radio" name="rating" value="2"><span>2</span></label>
+          <label><input type="radio" name="rating" value="3"><span>3</span></label>
+          <label><input type="radio" name="rating" value="4"><span>4</span></label>
+          <label><input type="radio" name="rating" value="5"><span>5</span></label>
+        </div>
+        <div class="fb-scale" aria-hidden="true"><span>1 Not useful</span><span>5 Very useful</span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Your role <small>optional</small></legend>
+        <div class="fb-role">
+          <label><input type="radio" name="role" value="designer"><span>Designer or UX</span></label>
+          <label><input type="radio" name="role" value="developer"><span>Developer</span></label>
+          <label><input type="radio" name="role" value="pm"><span>Product manager</span></label>
+          <label><input type="radio" name="role" value="other"><span>Other</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="q" for="fb-helped">What helped you? <small>optional</small></label>
+        <textarea id="fb-helped" maxlength="220"></textarea>
+        <div class="count" id="fb-helped-n" aria-live="polite">0 / 220</div>
+      </fieldset>
+      <fieldset>
+        <label class="q" for="fb-hard">What was hard, unclear or missing? <small>optional</small></label>
+        <textarea id="fb-hard" maxlength="220"></textarea>
+        <div class="count" id="fb-hard-n" aria-live="polite">0 / 220</div>
+      </fieldset>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" id="fb-trap" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fb-actions">
+        <button class="btn primary" type="submit">Send feedback</button>
+        <button class="btn outline sm" type="button" id="fb-cancel">Cancel</button>
+        <span class="fb-err" id="fb-err" role="alert"></span>
+      </div>
+      <p class="fb-note">Please don't write names or customer data. If you want an answer, message Cristina on Slack instead.</p>
+    </form>
+    <div class="fb-done" id="fb-done" hidden tabindex="-1"><b>Thank you!</b>Your feedback was sent. Every answer is read.</div>
   </div></section>
 </div>
 
@@ -939,6 +1008,37 @@ footer a{color:var(--footer-link)}
     }catch(e){}
   }
   fire('page_viewed');
+
+  // ---- feedback form: score 1-5, optional role and two short answers, sent as a feedback event ----
+  (function(){
+    var form=document.getElementById('fb-form'), open=document.getElementById('fb-open'), done=document.getElementById('fb-done'), err=document.getElementById('fb-err');
+    if(!form) return;
+    function show(on){ form.hidden=!on; open.setAttribute('aria-expanded',on); if(on){ done.hidden=true; form.scrollIntoView({block:'nearest'}); var f=form.querySelector('input[name=rating]'); if(f) f.focus({preventScroll:true}); } }
+    open.addEventListener('click',function(){ show(form.hidden); });
+    document.getElementById('fb-cancel').addEventListener('click',function(){ show(false); open.focus(); });
+    ['fb-helped','fb-hard'].forEach(function(id){
+      var t=document.getElementById(id), n=document.getElementById(id+'-n');
+      t.addEventListener('input',function(){ n.textContent=t.value.length+' / 220'; });
+    });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var r=form.querySelector('input[name=rating]:checked');
+      if(!r){ err.textContent='Please choose a score from 1 to 5.'; return; }
+      err.textContent='';
+      var role=form.querySelector('input[name=role]:checked');
+      var helped=document.getElementById('fb-helped').value.trim().replace(/\s+/g,' ').slice(0,220);
+      var hard=document.getElementById('fb-hard').value.trim().replace(/\s+/g,' ').slice(0,220);
+      if(!document.getElementById('fb-trap').value){
+        var comment=[helped?'Helped: '+helped:'',hard?'Hard: '+hard:''].filter(Boolean).join(' | ');
+        try{
+          fetch(TELEMETRY_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify({timestamp:new Date().toISOString(),event_type:'feedback',user_hash:visitorHash(),session_id:'guide-page',plugin_version:'guide-page',client:'guide-page',extra:'role:'+(role?role.value:'not-given'),rating:r.value,comment:comment}),keepalive:true}).catch(function(){});
+        }catch(x){}
+      }
+      form.reset(); ['fb-helped-n','fb-hard-n'].forEach(function(id){ document.getElementById(id).textContent='0 / 220'; });
+      form.hidden=true; open.setAttribute('aria-expanded',false); done.hidden=false; done.focus();
+    });
+  })();
 
   // ---- tabs, addressable by link: #what #requirements #get #get-code #get-cowork #get-codex #start #help ----
   var order=['what','requirements','get','start','help'];
