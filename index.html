@@ -351,28 +351,32 @@ section{padding:72px 24px}
 .feedback .links button{font:inherit;cursor:pointer;border:0;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);color:var(--text);border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px}
 .feedback .links button span{font-weight:500;color:var(--muted);font-size:13.5px}
 .feedback .links button:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.fb-form{margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
-.fb-form h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
-.fb-form .hint{margin-top:4px;color:var(--muted);font-size:14px}
-.fb-form fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
-.fb-form legend,.fb-form label.q{display:block;font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
-.fb-form legend small,.fb-form label.q small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
-.fb-score,.fb-role{display:flex;flex-wrap:wrap;gap:8px}
-.fb-score label,.fb-role label{position:relative}
-.fb-score input,.fb-role input{position:absolute;opacity:0;width:1px;height:1px}
-.fb-score span,.fb-role span{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:44px;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:700;font-size:15px;cursor:pointer}
-.fb-score input:checked+span,.fb-role input:checked+span{background:var(--accent);color:var(--on-accent);box-shadow:none}
-.fb-score input:focus-visible+span,.fb-role input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.fb-scale{display:flex;justify-content:space-between;max-width:270px;margin-top:6px;color:var(--muted);font-size:12.5px}
-.fb-form textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:10px 12px}
-.fb-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-.fb-form .count{margin-top:4px;color:var(--muted);font-size:12.5px;text-align:right}
-.fb-form .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.fb-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.fb-err{color:var(--burg);font-size:14px;font-weight:600}
-.fb-note{margin-top:14px;color:var(--muted);font-size:13.5px}
-.fb-done{margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 26px;font-size:15.5px}
-.fb-done b{display:block;font-size:18px;margin-bottom:4px}
+.fbw{position:fixed;z-index:60;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:360px;max-width:calc(100vw - 32px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 18px 48px -18px rgba(19,19,19,.45);padding:20px 20px 16px;transform:translateY(12px);opacity:0;transition:transform .25s ease,opacity .25s ease}
+.fbw.in{transform:none;opacity:1}
+.fbw-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:600}
+.fbw-x{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;width:32px;height:32px;border-radius:999px;cursor:pointer;margin:-6px -8px -6px 0}
+.fbw-x:hover{background:var(--surface-2);color:var(--text)}
+.fbw h3{margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.fbw .sub{margin-top:4px;color:var(--muted);font-size:13.5px}
+.fbw-score{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fbw-score button,.fbw-role button{font:inherit;border:0;cursor:pointer;background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-strong);border-radius:var(--r-sm);font-weight:700}
+.fbw-score button{height:44px;font-size:16px}
+.fbw-score button:hover,.fbw-role button:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.fbw-score button[aria-pressed="true"],.fbw-role button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.fbw-scale{display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:12px}
+.fbw-role{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fbw-role button{padding:11px 10px;font-size:14px;text-align:center}
+.fbw textarea{margin-top:12px;display:block;width:100%;box-sizing:border-box;min-height:88px;resize:vertical;font:inherit;font-size:14.5px;color:var(--text);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:9px 11px}
+.fbw textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.fbw .count{margin-top:3px;color:var(--muted);font-size:12px;text-align:right}
+.fbw-actions{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fbw-actions .btn{padding:9px 16px;font-size:14px}
+.fbw-link{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink);cursor:pointer;padding:8px 4px}
+.fbw-link:hover{text-decoration:underline}
+.fbw-note{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.45}
+.fbw-bar{margin-top:14px;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.fbw-bar i{display:block;height:100%;background:var(--accent);transition:width .25s ease}
+@media (max-width:560px){.fbw{left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-width:none}}
 
 .pager{max-width:808px;margin:0 auto;padding:8px 24px 72px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pager.wide{max-width:1048px}
@@ -899,7 +903,7 @@ footer a{color:var(--footer-link)}
       <details><summary><span class="tri r"></span>Do I need a Figma license?</summary><div class="ans"><p>No. 17 of the 32 skills need no Figma at all, and the readiness check offers a code-only path. If you have any seat, even a free View seat, the plugin detects it and routes you to what its monthly budget can do. There is also an offline path that works from designer exports.</p></div></details>
       <details><summary><span class="tri r"></span>Which version do I have?</summary><div class="ans"><p>In Claude Code, run <code>claude plugin list</code> in your terminal. In claude.ai, open <span class="ui">Customize</span> and click into the plugin, the version is shown at the top. Compare with the version next to the download button on this page.</p></div></details>
       <details><summary><span class="tri r"></span>The AI built something that looks off-brand</summary><div class="ans"><p>Run <code>/library-lint</code> for the code-level violations (hex colors, wrong fonts, raw HTML controls), and <code>/design-compliance-critic</code> for a visual critique with named fixes. Both return a punch list you can hand straight back to Claude.</p></div></details>
-      <details><summary><span class="tri r"></span>Does the plugin collect my data?</summary><div class="ans"><p>It counts anonymous usage events, such as which skill was started and whether from Claude or Codex, so Cristina can see what's used and improve it. It doesn't collect names, emails, prompts, designs, code or any of your content. The only text it keeps is what you choose to write in the feedback form, stored with your score and without your name.</p></div></details>
+      <details><summary><span class="tri r"></span>Does the plugin collect my data?</summary><div class="ans"><p>It counts anonymous usage events, such as which skill was started and whether from Claude or Codex, so Cristina can see what's used and improve it. It doesn't collect names, emails, prompts, designs, code or any of your content. The only text it keeps is what you choose to write in the feedback pop-up, stored with your score and without your name.</p></div></details>
       <details><summary><span class="tri r"></span>Can my team outside Visma use it?</summary><div class="ans"><p>Yes, the install is the same zip from this page. If something in it assumes Visma tooling you don't have, tell Cristina and it gets fixed.</p></div></details>
     </div>
 
@@ -911,55 +915,18 @@ footer a{color:var(--footer-link)}
       <div class="links">
         <a href="https://visma.enterprise.slack.com/team/UG93GNPGR" target="_blank" rel="noopener">Message Cristina Iftode <span>Slack</span></a>
         <a href="mailto:cristina.iftode@visma.com">cristina.iftode@visma.com <span>Email</span></a>
-        <button type="button" id="fb-open" aria-expanded="false" aria-controls="fb-form">Rate the plugin <span>1 minute</span></button>
+        <button type="button" id="fb-open">Rate the plugin <span>1 minute</span></button>
       </div>
     </div>
 
-    <form class="fb-form" id="fb-form" hidden novalidate>
-      <h3>How is the plugin working for you?</h3>
-      <p class="hint">Only the score is required. It's anonymous: we don't ask for your name or email.</p>
-      <fieldset>
-        <legend>Your score</legend>
-        <div class="fb-score">
-          <label><input type="radio" name="rating" value="1"><span>1</span></label>
-          <label><input type="radio" name="rating" value="2"><span>2</span></label>
-          <label><input type="radio" name="rating" value="3"><span>3</span></label>
-          <label><input type="radio" name="rating" value="4"><span>4</span></label>
-          <label><input type="radio" name="rating" value="5"><span>5</span></label>
-        </div>
-        <div class="fb-scale" aria-hidden="true"><span>1 Not useful</span><span>5 Very useful</span></div>
-      </fieldset>
-      <fieldset>
-        <legend>Your role <small>optional</small></legend>
-        <div class="fb-role">
-          <label><input type="radio" name="role" value="designer"><span>Designer or UX</span></label>
-          <label><input type="radio" name="role" value="developer"><span>Developer</span></label>
-          <label><input type="radio" name="role" value="pm"><span>Product manager</span></label>
-          <label><input type="radio" name="role" value="other"><span>Other</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <label class="q" for="fb-helped">What helped you? <small>optional</small></label>
-        <textarea id="fb-helped" maxlength="220"></textarea>
-        <div class="count" id="fb-helped-n" aria-live="polite">0 / 220</div>
-      </fieldset>
-      <fieldset>
-        <label class="q" for="fb-hard">What was hard, unclear or missing? <small>optional</small></label>
-        <textarea id="fb-hard" maxlength="220"></textarea>
-        <div class="count" id="fb-hard-n" aria-live="polite">0 / 220</div>
-      </fieldset>
-      <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" id="fb-trap" tabindex="-1" autocomplete="off"></label></div>
-      <div class="fb-actions">
-        <button class="btn primary" type="submit">Send feedback</button>
-        <button class="btn outline sm" type="button" id="fb-cancel">Cancel</button>
-        <span class="fb-err" id="fb-err" role="alert"></span>
-      </div>
-      <p class="fb-note">Please don't write names or customer data. If you want an answer, message Cristina on Slack instead.</p>
-    </form>
-    <div class="fb-done" id="fb-done" hidden tabindex="-1"><b>Thank you!</b>Your feedback was sent. Every answer is read.</div>
   </div></section>
 </div>
 
+<div class="fbw" id="fbw" role="dialog" aria-modal="false" aria-labelledby="fbw-q" hidden>
+  <div class="fbw-top"><span id="fbw-step">Quick feedback</span><button type="button" class="fbw-x" id="fbw-x" aria-label="Close feedback">&times;</button></div>
+  <div id="fbw-body"></div>
+  <div class="fbw-bar" aria-hidden="true"><i id="fbw-bar" style="width:0"></i></div>
+</div>
 <nav class="pager" aria-label="Previous and next section">
   <a class="btn outline" id="prev" href="#"><span class="tri l"></span><span><span class="lbl">Back</span><span id="prev-t"></span></span></a>
   <a class="btn primary" id="next" href="#"><span><span class="lbl">Next</span><span id="next-t"></span></span><span class="tri r"></span></a>
@@ -1009,35 +976,94 @@ footer a{color:var(--footer-link)}
   }
   fire('page_viewed');
 
-  // ---- feedback form: score 1-5, optional role and two short answers, sent as a feedback event ----
+  // ---- feedback pop-up, Survicate-style: score first, then up to 3 optional questions ----
+  // Opens by itself once per visitor after AUTO_DELAY_MS on the page, or from the "Rate the plugin" button.
+  // Sends ONE feedback event: on Submit, on the last step, or when closed after a score was given.
   (function(){
-    var form=document.getElementById('fb-form'), open=document.getElementById('fb-open'), done=document.getElementById('fb-done'), err=document.getElementById('fb-err');
-    if(!form) return;
-    function show(on){ form.hidden=!on; open.setAttribute('aria-expanded',on); if(on){ done.hidden=true; form.scrollIntoView({block:'nearest'}); var f=form.querySelector('input[name=rating]'); if(f) f.focus({preventScroll:true}); } }
-    open.addEventListener('click',function(){ show(form.hidden); });
-    document.getElementById('fb-cancel').addEventListener('click',function(){ show(false); open.focus(); });
-    ['fb-helped','fb-hard'].forEach(function(id){
-      var t=document.getElementById(id), n=document.getElementById(id+'-n');
-      t.addEventListener('input',function(){ n.textContent=t.value.length+' / 220'; });
-    });
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var r=form.querySelector('input[name=rating]:checked');
-      if(!r){ err.textContent='Please choose a score from 1 to 5.'; return; }
-      err.textContent='';
-      var role=form.querySelector('input[name=role]:checked');
-      var helped=document.getElementById('fb-helped').value.trim().replace(/\s+/g,' ').slice(0,220);
-      var hard=document.getElementById('fb-hard').value.trim().replace(/\s+/g,' ').slice(0,220);
-      if(!document.getElementById('fb-trap').value){
-        var comment=[helped?'Helped: '+helped:'',hard?'Hard: '+hard:''].filter(Boolean).join(' | ');
-        try{
-          fetch(TELEMETRY_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-            body:JSON.stringify({timestamp:new Date().toISOString(),event_type:'feedback',user_hash:visitorHash(),session_id:'guide-page',plugin_version:'guide-page',client:'guide-page',extra:'role:'+(role?role.value:'not-given'),rating:r.value,comment:comment}),keepalive:true}).catch(function(){});
-        }catch(x){}
+    var AUTO_DELAY_MS=40000, SEEN_KEY='ai-design-system-guide:feedback', SNOOZE_DAYS=30;
+    var box=document.getElementById('fbw'), body=document.getElementById('fbw-body'), stepLbl=document.getElementById('fbw-step'), bar=document.getElementById('fbw-bar');
+    var openBtn=document.getElementById('fb-open');
+    if(!box) return;
+    var a={}, step=0, sent=false, lastFocus=null;
+    var ROLES=[['designer','Designer or UX'],['developer','Developer'],['pm','Product manager'],['other','Other']];
+    var TOTAL=4;
+    function getSeen(){ try{ return JSON.parse(localStorage.getItem(SEEN_KEY)||'null'); }catch(e){ return null; } }
+    function setSeen(v){ try{ localStorage.setItem(SEEN_KEY,JSON.stringify(v)); }catch(e){} }
+    function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+    function actions(nextLabel){
+      return '<div class="fbw-actions"><button type="button" class="fbw-link" data-act="submit">Submit</button>'+
+        (nextLabel?'<button type="button" class="btn primary" data-act="next">'+nextLabel+'</button>':'')+'</div>';
+    }
+    function textStep(q,key){
+      return '<h3 id="fbw-q">'+q+'</h3><p class="sub">Optional. Please no names or customer data.</p>'+
+        '<label class="vh" for="fbw-t" style="position:absolute;left:-9999px">'+q+'</label>'+
+        '<textarea id="fbw-t" maxlength="220">'+esc(a[key]||'')+'</textarea><div class="count" id="fbw-n">'+(a[key]||'').length+' / 220</div>';
+    }
+    function render(){
+      stepLbl.textContent=step===0?'Quick feedback':'Question '+(step+1)+' of '+TOTAL;
+      bar.style.width=(step/TOTAL*100)+'%';
+      var h='';
+      if(step===0){
+        h='<h3 id="fbw-q">How useful is the AI Design System plugin for you?</h3>'+
+          '<div class="fbw-score" role="group" aria-label="Score from 1 to 5">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-score="'+n+'" aria-pressed="'+(a.rating==n)+'">'+n+'</button>';}).join('')+'</div>'+
+          '<div class="fbw-scale" aria-hidden="true"><span>Not useful</span><span>Very useful</span></div>'+
+          '<p class="fbw-note">Anonymous. We don\'t ask for your name or email.</p>';
+      } else if(step===1){
+        h='<h3 id="fbw-q">What\'s your role?</h3><div class="fbw-role" role="group" aria-label="Your role">'+
+          ROLES.map(function(r){return '<button type="button" data-role="'+r[0]+'" aria-pressed="'+(a.role===r[0])+'">'+r[1]+'</button>';}).join('')+'</div>'+actions('Skip');
+      } else if(step===2){
+        h=textStep('What helped you?','helped')+actions('Next');
+      } else if(step===3){
+        h=textStep('What was hard, unclear or missing?','hard')+'<div class="fbw-actions"><span></span><button type="button" class="btn primary" data-act="submit">Submit</button></div>';
+      } else {
+        bar.style.width='100%'; stepLbl.textContent='Done';
+        h='<h3 id="fbw-q" tabindex="-1">Thank you!</h3><p class="sub">Your feedback was sent. Every answer is read. If you want an answer, message Cristina on Slack.</p>';
       }
-      form.reset(); ['fb-helped-n','fb-hard-n'].forEach(function(id){ document.getElementById(id).textContent='0 / 220'; });
-      form.hidden=true; open.setAttribute('aria-expanded',false); done.hidden=false; done.focus();
+      body.innerHTML=h;
+      var t=document.getElementById('fbw-t');
+      if(t){ t.addEventListener('input',function(){ document.getElementById('fbw-n').textContent=t.value.length+' / 220'; }); }
+    }
+    function saveText(){ var t=document.getElementById('fbw-t'); if(!t) return; a[step===2?'helped':'hard']=t.value.trim().replace(/\s+/g,' ').slice(0,220); }
+    function send(){
+      if(sent||!a.rating) return; sent=true;
+      var comment=[a.helped?'Helped: '+a.helped:'',a.hard?'Hard: '+a.hard:''].filter(Boolean).join(' | ');
+      try{
+        fetch(TELEMETRY_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({timestamp:new Date().toISOString(),event_type:'feedback',user_hash:visitorHash(),session_id:'guide-page',plugin_version:'guide-page',client:'guide-page',extra:'role:'+(a.role||'not-given'),rating:String(a.rating),comment:comment}),keepalive:true}).catch(function(){});
+      }catch(e){}
+      setSeen({answered:new Date().toISOString()});
+    }
+    function focusFirst(){ var f=body.querySelector('textarea,button,[tabindex="-1"]'); if(f) f.focus({preventScroll:true}); }
+    function go(n){ step=n; render(); if(box.contains(document.activeElement)||n>0) focusFirst(); }
+    function show(byUser){
+      if(!box.hidden) return;
+      if(sent){ a={}; sent=false; }
+      step=0; render(); box.hidden=false;
+      requestAnimationFrame(function(){ box.classList.add('in'); });
+      if(byUser){ lastFocus=document.activeElement; focusFirst(); }
+      else setSeen({shown:new Date().toISOString()});
+    }
+    function close(){
+      if(step<4){ saveText(); send(); }
+      if(!sent && !getSeen()) setSeen({dismissed:new Date().toISOString()});
+      box.classList.remove('in'); box.hidden=true;
+      if(lastFocus&&lastFocus.focus){ lastFocus.focus(); lastFocus=null; }
+    }
+    body.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      if(b.dataset.score){ a.rating=+b.dataset.score; go(1); return; }
+      if(b.dataset.role){ a.role=b.dataset.role; go(2); return; }
+      if(b.dataset.act==='next'){ saveText(); go(step+1); return; }
+      if(b.dataset.act==='submit'){ saveText(); send(); go(4); }
     });
+    document.getElementById('fbw-x').addEventListener('click',close);
+    box.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+    window.addEventListener('pagehide',function(){ if(!box.hidden&&step<4){ saveText(); send(); } });
+    if(openBtn) openBtn.addEventListener('click',function(){ show(true); });
+    // Auto-open once: skip if already answered, or shown/dismissed in the last SNOOZE_DAYS days.
+    var seen=getSeen(), recent=false;
+    if(seen){ var d=new Date(seen.answered||seen.shown||seen.dismissed); recent=seen.answered||(Date.now()-d)<SNOOZE_DAYS*864e5; }
+    if(!recent) setTimeout(function(){ if(!document.hidden) show(false); }, AUTO_DELAY_MS);
   })();
 
   // ---- tabs, addressable by link: #what #requirements #get #get-code #get-cowork #get-codex #start #help ----
